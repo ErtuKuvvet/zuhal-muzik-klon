@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Kullanıcı profilleri: sadece kendi belgesi
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Sepetler: sadece kendi sepet belgesi
+    match /carts/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Favoriler: sadece kendi favori belgesi
+    match /favorites/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Adresler: sadece kendi userId'sine ait kayıtlar
+    match /addresses/{addressId} {
+      allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Siparişler: sadece kendi userId'sine ait kayıt okuma/oluşturma (güncelleme ve silme kapalı)
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Yorumlar: herkese açık okuma, sadece kendi kaydını oluşturma/güncelleme/silme
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Varsayılan: diğer tüm yollar kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
