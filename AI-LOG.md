@@ -19,3 +19,12 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - Antigravity kullanılarak `.gitignore`, `package.json` (Nuxt `^3.15.0`, Pinia, Tailwind CSS, Express, CORS, Firebase), `nuxt.config.ts` (`strict: true`, `runtimeConfig`, `routeRules`), `tsconfig.json`, `tailwind.config.ts` ve `.env.example` dosyaları oluşturuldu.
   - Atomic Design ve katmanlı mimariye uygun boş klasör iskeleti `.gitkeep` dosyalarıyla kuruldu.
   - `types/` dizini altında açık `any` kullanmadan 15 temel arayüz/tip (`Product`, `Category`, `SubCategory`, `Brand`, `Campaign`, `Banner`, `CartItem`, `Order`, `User`, `Address`, `Review`, `ApiResponse`, `PaginatedResponse`, `FilterParams`, `ToastMessage`) ve yardımcı tipler modüler dosyalarda tanımlandı.
+
+## Kayıt 3 — Express API Sunucusu, Yerel JSON Veri Üretimi ve Telifsiz SVG Görseller
+- **Tarih:** 2026-12-19
+- **Aşama:** Aşama 2 (Yerel API, Veri Katmanı & Görsel Yer Tutucular)
+- **Yapılanlar:**
+  - Strict tip kontrolü için `typescript` ve `vue-tsc` geliştirme bağımlılığı (`devDependencies`) olarak eklendi.
+  - Deterministik `server-api/generate-data.js` script'i (CommonJS) yazılarak `server-api/data/` altında `categories.json` (12 kategori), `brands.json` (12 özgün marka), `products.json` (120 özgün Türkçe ürün, dinamik indirim ve stok sayıları), `campaigns.json` (6 özgün kampanya), `banners.json` (8 banner) ve `stores.json` (6 kurgusal mağaza) dosyaları üretildi.
+  - `public/images/` altında dış internet bağlantısı gerektirmeyen, telifsiz beyaz zeminli kategori bazlı ürün SVG'leri, kategori görsel/banner SVG'leri, marka rozetleri, kampanya ve banner SVG'leri üretildi.
+  - `server-api/utils/queryHelpers.js` (filtreleme, sıralama, sayfalama, `ApiResponse`/`PaginatedResponse` yardımcıları) ve 17 `GET` endpoint'li modüler `server-api/index.js` Express sunucusu oluşturuldu (`json-server` kullanılmadı; 404/500 tutarlı JSON hata yanıtları ve route çakışma güvenliği sağlandı).
