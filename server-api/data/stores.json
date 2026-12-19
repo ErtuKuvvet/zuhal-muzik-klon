@@ -1,0 +1,90 @@
+[
+  {
+    "id": "store-01",
+    "name": "İstanbul Kadıköy Deneyim Mağazası",
+    "city": "İstanbul",
+    "district": "Kadıköy",
+    "address": "Moda Örnek Cad. No: 42, 34710 Kadıköy / İstanbul",
+    "phone": "0216 555 01 10",
+    "email": "kadikoy@ornekmuzik.example",
+    "workingHours": "Pzt-Cts 10:00 - 20:00 | Paz 12:00 - 18:00",
+    "services": [
+      "Deneme Odası",
+      "Teknik Servis",
+      "Teslimat Noktası"
+    ]
+  },
+  {
+    "id": "store-02",
+    "name": "İstanbul Beyoğlu Sahne Mağazası",
+    "city": "İstanbul",
+    "district": "Beyoğlu",
+    "address": "Tünel Temsili Sok. No: 18, 34430 Beyoğlu / İstanbul",
+    "phone": "0212 555 01 20",
+    "email": "beyoglu@ornekmuzik.example",
+    "workingHours": "Pzt-Cts 10:00 - 20:00 | Paz 12:00 - 19:00",
+    "services": [
+      "Piyano Galerisi",
+      "Akustik Test Odası",
+      "Gitar Ayar Atölyesi"
+    ]
+  },
+  {
+    "id": "store-03",
+    "name": "Ankara Çankaya Mağazası",
+    "city": "Ankara",
+    "district": "Çankaya",
+    "address": "Tunalı Örnek Bulvarı No: 76, 06680 Çankaya / Ankara",
+    "phone": "0312 555 01 30",
+    "email": "ankara@ornekmuzik.example",
+    "workingHours": "Pzt-Cts 10:00 - 19:30 | Paz Kapalı",
+    "services": [
+      "Deneme Odası",
+      "Eğitim Danışmanlığı",
+      "Teslimat Noktası"
+    ]
+  },
+  {
+    "id": "store-04",
+    "name": "İzmir Alsancak Mağazası",
+    "city": "İzmir",
+    "district": "Konak",
+    "address": "Kıbrıs Örnek Cad. No: 95, 35220 Alsancak / İzmir",
+    "phone": "0232 555 01 40",
+    "email": "izmir@ornekmuzik.example",
+    "workingHours": "Pzt-Cts 10:00 - 20:00 | Paz 12:00 - 18:00",
+    "services": [
+      "Stüdyo Demo Köşesi",
+      "Teknik Servis",
+      "Teslimat Noktası"
+    ]
+  },
+  {
+    "id": "store-05",
+    "name": "Bursa Nilüfer Mağazası",
+    "city": "Bursa",
+    "district": "Nilüfer",
+    "address": "Fatih Sultan Temsili Cad. No: 12, 16110 Nilüfer / Bursa",
+    "phone": "0224 555 01 50",
+    "email": "bursa@ornekmuzik.example",
+    "workingHours": "Pzt-Cts 10:00 - 19:30 | Paz Kapalı",
+    "services": [
+      "Deneme Odası",
+      "Teslimat Noktası"
+    ]
+  },
+  {
+    "id": "store-06",
+    "name": "Antalya Muratpaşa Mağazası",
+    "city": "Antalya",
+    "district": "Muratpaşa",
+    "address": "Işıklar Örnek Cad. No: 54, 07100 Muratpaşa / Antalya",
+    "phone": "0242 555 01 60",
+    "email": "antalya@ornekmuzik.example",
+    "workingHours": "Haftanın Her Günü 10:00 - 20:00",
+    "services": [
+      "Sahne Sistemleri Danışmanlığı",
+      "Teslimat Noktası"
+    ]
+  }
+]

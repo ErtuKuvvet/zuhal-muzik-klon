@@ -1,0 +1,138 @@
+[
+  {
+    "id": "camp-01",
+    "title": "Bahar Sahne Fırsatları",
+    "slug": "bahar-sahne-firsatlari",
+    "description": "Sahne piyanoları, aktif hoparlörler ve performans ekipmanlarında seçili avantajlar.",
+    "imageUrl": "/images/campaigns/bahar-sahne-firsatlari.svg",
+    "badgeText": "SAHNE FIRSATI",
+    "discountPercent": 20,
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-01-31T23:59:59.000Z",
+    "targetUrl": "/category/piyanolar",
+    "isActive": true,
+    "productIds": [
+      "prod-001",
+      "prod-003",
+      "prod-005",
+      "prod-007",
+      "prod-008",
+      "prod-009",
+      "prod-051",
+      "prod-053"
+    ]
+  },
+  {
+    "id": "camp-02",
+    "title": "Stüdyo Kurulum Haftası",
+    "slug": "studyo-kurulum-haftasi",
+    "description": "Ev ve proje stüdyonuzu yenilemek için ses kartı, mikrofon ve monitör paketleri.",
+    "imageUrl": "/images/campaigns/studyo-kurulum-haftasi.svg",
+    "badgeText": "STÜDYO HAFTASI",
+    "discountPercent": 18,
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-01-31T23:59:59.000Z",
+    "targetUrl": "/category/studiyo-dj",
+    "isActive": true,
+    "productIds": [
+      "prod-031",
+      "prod-033",
+      "prod-035",
+      "prod-037",
+      "prod-038",
+      "prod-039",
+      "prod-041",
+      "prod-043"
+    ]
+  },
+  {
+    "id": "camp-03",
+    "title": "İlk Enstrüman Paketi",
+    "slug": "ilk-enstruman-paketi",
+    "description": "Müziğe yeni başlayanlar için metod destekli gitar, keman ve klavye seçkisi.",
+    "imageUrl": "/images/campaigns/ilk-enstruman-paketi.svg",
+    "badgeText": "YENİ BAŞLAYANLAR",
+    "discountPercent": 15,
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-01-31T23:59:59.000Z",
+    "targetUrl": "/category/enstruman-egitimi",
+    "isActive": true,
+    "productIds": [
+      "prod-101",
+      "prod-103",
+      "prod-105",
+      "prod-107",
+      "prod-108",
+      "prod-109",
+      "prod-111",
+      "prod-113"
+    ]
+  },
+  {
+    "id": "camp-04",
+    "title": "Akustik Ton Günleri",
+    "slug": "akustik-ton-gunleri",
+    "description": "Doğal ağaç gövdeli akustik gitarlar, yaylılar ve nefesli çalgılarda özel dönem.",
+    "imageUrl": "/images/campaigns/akustik-ton-gunleri.svg",
+    "badgeText": "AKUSTİK SEÇKİ",
+    "discountPercent": 16,
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-01-31T23:59:59.000Z",
+    "targetUrl": "/category/yaylilar",
+    "isActive": true,
+    "productIds": [
+      "prod-081",
+      "prod-083",
+      "prod-085",
+      "prod-087",
+      "prod-088",
+      "prod-089",
+      "prod-091",
+      "prod-093"
+    ]
+  },
+  {
+    "id": "camp-05",
+    "title": "Gitarist Seçimleri",
+    "slug": "gitarist-secimleri",
+    "description": "Elektro gitarlar, lambalı amfiler ve analog efekt pedallarında seçkin fırsatlar.",
+    "imageUrl": "/images/campaigns/gitarist-secimleri.svg",
+    "badgeText": "GİTAR & TON",
+    "discountPercent": 22,
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-01-31T23:59:59.000Z",
+    "targetUrl": "/category/gitarlar",
+    "isActive": true,
+    "productIds": [
+      "prod-011",
+      "prod-013",
+      "prod-015",
+      "prod-017",
+      "prod-018",
+      "prod-019",
+      "prod-061",
+      "prod-063"
+    ]
+  },
+  {
+    "id": "camp-06",
+    "title": "Ritim ve Sahne Enerjisi",
+    "slug": "ritim-ve-sahne-enerjisi",
+    "description": "Akustik ve dijital davul setleri ile perküsyonlarda özel indirimler.",
+    "imageUrl": "/images/campaigns/ritim-ve-sahne-enerjisi.svg",
+    "badgeText": "RİTİM GÜNLERİ",
+    "discountPercent": 17,
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-01-31T23:59:59.000Z",
+    "targetUrl": "/category/davul-perkusyon",
+    "isActive": true,
+    "productIds": [
+      "prod-021",
+      "prod-023",
+      "prod-025",
+      "prod-027",
+      "prod-028",
+      "prod-029"
+    ]
+  }
+]
