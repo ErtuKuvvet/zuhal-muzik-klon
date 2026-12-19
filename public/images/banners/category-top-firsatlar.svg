@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Kategori Vitrini: İndirimli Ürünler">
+  <rect width="1200" height="280" fill="#111111" />
+  <circle cx="1032" cy="140" r="174" fill="#FFD400" opacity="0.16" />
+  <circle cx="1104" cy="70" r="78" fill="#D92027" opacity="0.18" />
+  <rect x="60" y="62" width="92" height="8" rx="4" fill="#FFD400" />
+  <text x="60" y="123" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="800" fill="#FFFFFF">Kategori Vitrini: İndirimli Ürünler</text>
+  <text x="60" y="162" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#E5E7EB">Stoklarla sınırlı özel fiyatlı müzik aletlerini kaçırma.</text>
+  <rect x="60" y="190" width="210" height="36" rx="6" fill="#FFD400" />
+  <text x="165" y="214" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">Fırsatları Gör</text>
+</svg>
