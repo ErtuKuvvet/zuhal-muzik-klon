@@ -1,0 +1,588 @@
+[
+  {
+    "id": "cat-01",
+    "name": "Piyanolar",
+    "slug": "piyanolar",
+    "description": "Başlangıçtan konser sahnesine akustik, dijital, kuyruklu ve sahne piyanoları.",
+    "imageUrl": "/images/categories/piyanolar.svg",
+    "bannerUrl": "/images/categories/piyanolar-banner.svg",
+    "order": 1,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-01-01",
+        "categoryId": "cat-01",
+        "name": "Dijital Piyanolar",
+        "slug": "dijital-piyanolar",
+        "description": "Ev ve stüdyo kullanımı için ağırlıklı tuşeli dijital piyanolar.",
+        "imageUrl": "/images/products/piyanolar-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-01-02",
+        "categoryId": "cat-01",
+        "name": "Akustik Piyanolar",
+        "slug": "akustik-piyanolar",
+        "description": "Zengin rezonanslı dikey akustik piyanolar.",
+        "imageUrl": "/images/products/piyanolar-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-01-03",
+        "categoryId": "cat-01",
+        "name": "Kuyruklu Piyanolar",
+        "slug": "kuyruklu-piyanolar",
+        "description": "Konser ve salon performansı için kuyruklu piyanolar.",
+        "imageUrl": "/images/products/piyanolar-v3.svg",
+        "productCount": 2,
+        "order": 3
+      },
+      {
+        "id": "sub-01-04",
+        "categoryId": "cat-01",
+        "name": "Sahne Piyanoları",
+        "slug": "sahne-piyanolari",
+        "description": "Taşınabilir, canlı performans odaklı sahne piyanoları.",
+        "imageUrl": "/images/products/piyanolar-v4.svg",
+        "productCount": 2,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "cat-02",
+    "name": "Gitarlar",
+    "slug": "gitarlar",
+    "description": "Elektro, akustik, klasik ve bas gitarlarda her seviyeye uygun seçenekler.",
+    "imageUrl": "/images/categories/gitarlar.svg",
+    "bannerUrl": "/images/categories/gitarlar-banner.svg",
+    "order": 2,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-02-01",
+        "categoryId": "cat-02",
+        "name": "Elektro Gitarlar",
+        "slug": "elektro-gitarlar",
+        "description": "Rock, blues ve metal tonları için elektro gitarlar.",
+        "imageUrl": "/images/products/gitarlar-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-02-02",
+        "categoryId": "cat-02",
+        "name": "Akustik Gitarlar",
+        "slug": "akustik-gitarlar",
+        "description": "Dreadnought ve auditorium gövdeli çelik telli akustik gitarlar.",
+        "imageUrl": "/images/products/gitarlar-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-02-03",
+        "categoryId": "cat-02",
+        "name": "Klasik Gitarlar",
+        "slug": "klasik-gitarlar",
+        "description": "Naylon telli öğrenci ve konser klasik gitarları.",
+        "imageUrl": "/images/products/gitarlar-v3.svg",
+        "productCount": 2,
+        "order": 3
+      },
+      {
+        "id": "sub-02-04",
+        "categoryId": "cat-02",
+        "name": "Bas Gitarlar",
+        "slug": "bas-gitarlar",
+        "description": "4 ve 5 telli aktif/pasif bas gitarlar.",
+        "imageUrl": "/images/products/gitarlar-v4.svg",
+        "productCount": 2,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "cat-03",
+    "name": "Davul & Perküsyon",
+    "slug": "davul-perkusyon",
+    "description": "Akustik davul setleri, elektronik davullar, ziller ve el perküsyonları.",
+    "imageUrl": "/images/categories/davul-perkusyon.svg",
+    "bannerUrl": "/images/categories/davul-perkusyon-banner.svg",
+    "order": 3,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-03-01",
+        "categoryId": "cat-03",
+        "name": "Akustik Davullar",
+        "slug": "akustik-davullar",
+        "description": "Huş ve akçaağaç kabuklu akustik davul setleri.",
+        "imageUrl": "/images/products/davul-perkusyon-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-03-02",
+        "categoryId": "cat-03",
+        "name": "Dijital Davullar",
+        "slug": "dijital-davullar",
+        "description": "Sessiz çalışma için mesh derili elektronik davullar.",
+        "imageUrl": "/images/products/davul-perkusyon-v2.svg",
+        "productCount": 2,
+        "order": 2
+      },
+      {
+        "id": "sub-03-03",
+        "categoryId": "cat-03",
+        "name": "Ziller",
+        "slug": "ziller",
+        "description": "B20 bronz alaşımlı crash, ride ve hi-hat zilleri.",
+        "imageUrl": "/images/products/davul-perkusyon-v3.svg",
+        "productCount": 3,
+        "order": 3
+      },
+      {
+        "id": "sub-03-04",
+        "categoryId": "cat-03",
+        "name": "Perküsyon",
+        "slug": "perkusyon",
+        "description": "Cajon, djembe, bongo ve ritim enstrümanları.",
+        "imageUrl": "/images/products/davul-perkusyon-v4.svg",
+        "productCount": 2,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "cat-04",
+    "name": "Klavyeler",
+    "slug": "klavyeler",
+    "description": "Synthesizer, MIDI kontrolcü ve aranjör orglarla sınırsız ses tasarımı.",
+    "imageUrl": "/images/categories/klavyeler.svg",
+    "bannerUrl": "/images/categories/klavyeler-banner.svg",
+    "order": 4,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-04-01",
+        "categoryId": "cat-04",
+        "name": "Synthesizerlar",
+        "slug": "synthesizerlar",
+        "description": "Analog ve hibrit polifonik synthesizer modelleri.",
+        "imageUrl": "/images/products/klavyeler-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-04-02",
+        "categoryId": "cat-04",
+        "name": "MIDI Klavyeler",
+        "slug": "midi-klavyeler",
+        "description": "DAW kontrolü için pad ve knob destekli MIDI klavyeler.",
+        "imageUrl": "/images/products/klavyeler-v2.svg",
+        "productCount": 4,
+        "order": 2
+      },
+      {
+        "id": "sub-04-03",
+        "categoryId": "cat-04",
+        "name": "Orglar",
+        "slug": "orglar",
+        "description": "Ritim eşlikli eğitim ve sahne orgları.",
+        "imageUrl": "/images/products/klavyeler-v3.svg",
+        "productCount": 3,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "id": "cat-05",
+    "name": "Stüdyo & DJ",
+    "slug": "studiyo-dj",
+    "description": "Ses kartları, referans monitörleri, mikrofonlar ve DJ kontrolcüler.",
+    "imageUrl": "/images/categories/studiyo-dj.svg",
+    "bannerUrl": "/images/categories/studiyo-dj-banner.svg",
+    "order": 5,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-05-01",
+        "categoryId": "cat-05",
+        "name": "Ses Kartları",
+        "slug": "ses-kartlari",
+        "description": "Düşük gecikmeli USB-C stüdyo ses arayüzleri.",
+        "imageUrl": "/images/products/studiyo-dj-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-05-02",
+        "categoryId": "cat-05",
+        "name": "Stüdyo Monitörleri",
+        "slug": "studyo-monitorleri",
+        "description": "Miks ve mastering için düz frekanslı monitörler.",
+        "imageUrl": "/images/products/studiyo-dj-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-05-03",
+        "categoryId": "cat-05",
+        "name": "Mikrofonlar",
+        "slug": "mikrofonlar",
+        "description": "Kondansatör ve dinamik kayıt mikrofonları.",
+        "imageUrl": "/images/products/studiyo-dj-v3.svg",
+        "productCount": 2,
+        "order": 3
+      },
+      {
+        "id": "sub-05-04",
+        "categoryId": "cat-05",
+        "name": "DJ Kontrolcüler",
+        "slug": "dj-kontrolculer",
+        "description": "2 ve 4 kanallı performans DJ kontrol cihazları.",
+        "imageUrl": "/images/products/studiyo-dj-v4.svg",
+        "productCount": 2,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "cat-06",
+    "name": "Ses, Işık & Görüntü",
+    "slug": "ses-isik-goruntu",
+    "description": "Canlı sahne ve organizasyonlar için mikser, hoparlör, ışık ve kulaklıklar.",
+    "imageUrl": "/images/categories/ses-isik-goruntu.svg",
+    "bannerUrl": "/images/categories/ses-isik-goruntu-banner.svg",
+    "order": 6,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-06-01",
+        "categoryId": "cat-06",
+        "name": "Mikserler",
+        "slug": "mikserler",
+        "description": "Analog ve dijital canlı sahne miks konsolları.",
+        "imageUrl": "/images/products/ses-isik-goruntu-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-06-02",
+        "categoryId": "cat-06",
+        "name": "Aktif Hoparlörler",
+        "slug": "aktif-hoparlorler",
+        "description": "Yüksek SPL değerine sahip taşınabilir PA hoparlörleri.",
+        "imageUrl": "/images/products/ses-isik-goruntu-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-06-03",
+        "categoryId": "cat-06",
+        "name": "Sahne Işıkları",
+        "slug": "sahne-isiklari",
+        "description": "LED par, moving head ve DMX ışık sistemleri.",
+        "imageUrl": "/images/products/ses-isik-goruntu-v3.svg",
+        "productCount": 2,
+        "order": 3
+      },
+      {
+        "id": "sub-06-04",
+        "categoryId": "cat-06",
+        "name": "Kulaklıklar",
+        "slug": "kulakliklar",
+        "description": "Kapalı ve açık arkalı referans/DJ kulaklıkları.",
+        "imageUrl": "/images/products/ses-isik-goruntu-v4.svg",
+        "productCount": 2,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "cat-07",
+    "name": "Efektler",
+    "slug": "efektler",
+    "description": "Analog gitar pedalları, modülasyon üniteleri ve dijital multi-efekt prosesörler.",
+    "imageUrl": "/images/categories/efektler.svg",
+    "bannerUrl": "/images/categories/efektler-banner.svg",
+    "order": 7,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-07-01",
+        "categoryId": "cat-07",
+        "name": "Overdrive & Distortion",
+        "slug": "overdrive-distortion",
+        "description": "Sıcak lambalı sürüş ve yüksek kazançlı drive pedalları.",
+        "imageUrl": "/images/products/efektler-v1.svg",
+        "productCount": 4,
+        "order": 1
+      },
+      {
+        "id": "sub-07-02",
+        "categoryId": "cat-07",
+        "name": "Delay & Reverb",
+        "slug": "delay-reverb",
+        "description": "Ambiyans, shimmer ve analog yankı pedalları.",
+        "imageUrl": "/images/products/efektler-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-07-03",
+        "categoryId": "cat-07",
+        "name": "Prosesörler",
+        "slug": "prosesorler",
+        "description": "Amfi modellemeli sahne multi-efekt prosesörleri.",
+        "imageUrl": "/images/products/efektler-v3.svg",
+        "productCount": 3,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "id": "cat-08",
+    "name": "Amfiler",
+    "slug": "amfiler",
+    "description": "Ev çalışmasından büyük sahnelere elektro, bas ve akustik enstrüman amfileri.",
+    "imageUrl": "/images/categories/amfiler.svg",
+    "bannerUrl": "/images/categories/amfiler-banner.svg",
+    "order": 8,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-08-01",
+        "categoryId": "cat-08",
+        "name": "Elektro Gitar Amfileri",
+        "slug": "elektro-gitar-amfileri",
+        "description": "Lambalı, transistörlü ve dijital modellemeli kombo amfiler.",
+        "imageUrl": "/images/products/amfiler-v1.svg",
+        "productCount": 4,
+        "order": 1
+      },
+      {
+        "id": "sub-08-02",
+        "categoryId": "cat-08",
+        "name": "Bas Gitar Amfileri",
+        "slug": "bas-gitar-amfileri",
+        "description": "Tok alt frekanslı bas kombo amfileri.",
+        "imageUrl": "/images/products/amfiler-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-08-03",
+        "categoryId": "cat-08",
+        "name": "Akustik Amfiler",
+        "slug": "akustik-amfiler",
+        "description": "Vokal girişli doğal tonlu akustik gitar amfileri.",
+        "imageUrl": "/images/products/amfiler-v3.svg",
+        "productCount": 3,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "id": "cat-09",
+    "name": "Yaylılar",
+    "slug": "yaylilar",
+    "description": "El işçiliği keman, viyola, çello ve yaylı enstrüman aksesuarları.",
+    "imageUrl": "/images/categories/yaylilar.svg",
+    "bannerUrl": "/images/categories/yaylilar-banner.svg",
+    "order": 9,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-09-01",
+        "categoryId": "cat-09",
+        "name": "Kemanlar",
+        "slug": "kemanlar",
+        "description": "Öğrenci ve ileri seviye akustik/elektro kemanlar.",
+        "imageUrl": "/images/products/yaylilar-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-09-02",
+        "categoryId": "cat-09",
+        "name": "Viyolalar",
+        "slug": "viyolalar",
+        "description": "Sıcak orta frekanslı orkestra viyolaları.",
+        "imageUrl": "/images/products/yaylilar-v2.svg",
+        "productCount": 2,
+        "order": 2
+      },
+      {
+        "id": "sub-09-03",
+        "categoryId": "cat-09",
+        "name": "Çellolar",
+        "slug": "cellolar",
+        "description": "Derin rezonanslı 4/4 ve öğrenci çellolar.",
+        "imageUrl": "/images/products/yaylilar-v3.svg",
+        "productCount": 2,
+        "order": 3
+      },
+      {
+        "id": "sub-09-04",
+        "categoryId": "cat-09",
+        "name": "Yaylı Aksesuarları",
+        "slug": "yayli-aksesuarlari",
+        "description": "Arşe, reçine, yastık ve taşıma kutuları.",
+        "imageUrl": "/images/products/yaylilar-v4.svg",
+        "productCount": 3,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "cat-10",
+    "name": "Nefesliler",
+    "slug": "nefesliler",
+    "description": "Saksafon, yan flüt, klarnet ve trompetlerde hassas akort ve ergonomi.",
+    "imageUrl": "/images/categories/nefesliler.svg",
+    "bannerUrl": "/images/categories/nefesliler-banner.svg",
+    "order": 10,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-10-01",
+        "categoryId": "cat-10",
+        "name": "Saksafonlar",
+        "slug": "saksafonlar",
+        "description": "Alto ve tenor saksafon modelleri.",
+        "imageUrl": "/images/products/nefesliler-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-10-02",
+        "categoryId": "cat-10",
+        "name": "Yan Flütler",
+        "slug": "yan-flutler",
+        "description": "Gümüş kaplama kapalı/açık perde yan flütler.",
+        "imageUrl": "/images/products/nefesliler-v2.svg",
+        "productCount": 2,
+        "order": 2
+      },
+      {
+        "id": "sub-10-03",
+        "categoryId": "cat-10",
+        "name": "Klarnetler",
+        "slug": "klarnetler",
+        "description": "Si bemol ve sol klarnet seçenekleri.",
+        "imageUrl": "/images/products/nefesliler-v3.svg",
+        "productCount": 3,
+        "order": 3
+      },
+      {
+        "id": "sub-10-04",
+        "categoryId": "cat-10",
+        "name": "Trompetler",
+        "slug": "trompetler",
+        "description": "Bando, caz ve senfoni için trompetler.",
+        "imageUrl": "/images/products/nefesliler-v4.svg",
+        "productCount": 2,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "cat-11",
+    "name": "Lifestyle",
+    "slug": "lifestyle",
+    "description": "Müzikseverler için plak çalarlar, müzik kutuları ve tasarım hediyelikler.",
+    "imageUrl": "/images/categories/lifestyle.svg",
+    "bannerUrl": "/images/categories/lifestyle-banner.svg",
+    "order": 11,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-11-01",
+        "categoryId": "cat-11",
+        "name": "Müzik Kutuları",
+        "slug": "muzik-kutulari",
+        "description": "Dekoratif kurmalı ahşap müzik kutuları.",
+        "imageUrl": "/images/products/lifestyle-v1.svg",
+        "productCount": 3,
+        "order": 1
+      },
+      {
+        "id": "sub-11-02",
+        "categoryId": "cat-11",
+        "name": "Plak Çalarlar",
+        "slug": "plak-calarlar",
+        "description": "Bluetooth destekli nostaljik pikaplar.",
+        "imageUrl": "/images/products/lifestyle-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-11-03",
+        "categoryId": "cat-11",
+        "name": "Hediyelik Ürünler",
+        "slug": "hediyelik-urunler",
+        "description": "Müzik temalı çanta, kupa ve dekoratif ürünler.",
+        "imageUrl": "/images/products/lifestyle-v3.svg",
+        "productCount": 4,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "id": "cat-12",
+    "name": "Enstrüman Eğitimi",
+    "slug": "enstruman-egitimi",
+    "description": "Metod kitapları, nota sehpaları ve başlangıç öğrenme paketleri.",
+    "imageUrl": "/images/categories/enstruman-egitimi.svg",
+    "bannerUrl": "/images/categories/enstruman-egitimi-banner.svg",
+    "order": 12,
+    "isInHeader": true,
+    "productCount": 10,
+    "subCategories": [
+      {
+        "id": "sub-12-01",
+        "categoryId": "cat-12",
+        "name": "Metod Kitapları",
+        "slug": "metod-kitaplari",
+        "description": "Kademeli Türkçe ve evrensel enstrüman eğitim kitapları.",
+        "imageUrl": "/images/products/enstruman-egitimi-v1.svg",
+        "productCount": 4,
+        "order": 1
+      },
+      {
+        "id": "sub-12-02",
+        "categoryId": "cat-12",
+        "name": "Nota Sehpası Setleri",
+        "slug": "nota-sehpasi-setleri",
+        "description": "Katlanabilir metal ve orkestra nota sehpaları.",
+        "imageUrl": "/images/products/enstruman-egitimi-v2.svg",
+        "productCount": 3,
+        "order": 2
+      },
+      {
+        "id": "sub-12-03",
+        "categoryId": "cat-12",
+        "name": "Başlangıç Paketleri",
+        "slug": "baslangic-paketleri",
+        "description": "İlk günden çalmaya hazır eksiksiz setler.",
+        "imageUrl": "/images/products/enstruman-egitimi-v3.svg",
+        "productCount": 3,
+        "order": 3
+      }
+    ]
+  }
+]

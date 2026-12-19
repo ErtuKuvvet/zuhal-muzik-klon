@@ -1,0 +1,122 @@
+[
+  {
+    "id": "brand-01",
+    "name": "Akoron",
+    "slug": "akoron",
+    "logoUrl": "/images/brands/akoron.svg",
+    "description": "Piyano, klavye ve sahne sistemlerinde yüksek işçilik sunan köklü müzik teknolojisi markası.",
+    "country": "Japonya",
+    "productCount": 16,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-02",
+    "name": "Nordses",
+    "slug": "nordses",
+    "logoUrl": "/images/brands/nordses.svg",
+    "description": "Sahne piyanoları ve analog karakterli synthesizer tasarımlarıyla öne çıkan İskandinav üretici.",
+    "country": "İsveç",
+    "productCount": 8,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-03",
+    "name": "Veldora",
+    "slug": "veldora",
+    "logoUrl": "/images/brands/veldora.svg",
+    "description": "Stüdyo monitörleri, mikrofonlar ve referans ekipmanlarda hassas mühendislik.",
+    "country": "Almanya",
+    "productCount": 6,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-04",
+    "name": "Tonera",
+    "slug": "tonera",
+    "logoUrl": "/images/brands/tonera.svg",
+    "description": "Akustik ve klasik telli enstrümanlarda sıcak ton dengesiyle tanınan atölye.",
+    "country": "İtalya",
+    "productCount": 13,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-05",
+    "name": "Kadenza",
+    "slug": "kadenza",
+    "logoUrl": "/images/brands/kadenza.svg",
+    "description": "Elektro gitar, bas gitar ve lambalı amfi serileri üreten performans markası.",
+    "country": "ABD",
+    "productCount": 9,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-06",
+    "name": "Ritmik",
+    "slug": "ritmik",
+    "logoUrl": "/images/brands/ritmik.svg",
+    "description": "Akustik davul, perküsyon ve başlangıç ritim setleri geliştiren yerli üretici.",
+    "country": "Türkiye",
+    "productCount": 10,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-07",
+    "name": "Solara",
+    "slug": "solara",
+    "logoUrl": "/images/brands/solara.svg",
+    "description": "El işçiliği klasik ve flamenko gitarlarıyla bilinen akustik çalgı markası.",
+    "country": "İspanya",
+    "productCount": 7,
+    "isFeatured": false
+  },
+  {
+    "id": "brand-08",
+    "name": "Harmonik",
+    "slug": "harmonik",
+    "logoUrl": "/images/brands/harmonik.svg",
+    "description": "Keman, viyola, çello ve nefesli orkestra enstrümanlarında dengeli ses üretimi.",
+    "country": "Çekya",
+    "productCount": 11,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-09",
+    "name": "Başkent Audio",
+    "slug": "baskent-audio",
+    "logoUrl": "/images/brands/baskent-audio.svg",
+    "description": "Canlı sahne mikserleri, aktif hoparlör ve ışık çözümleri sunan ses markası.",
+    "country": "Türkiye",
+    "productCount": 9,
+    "isFeatured": true
+  },
+  {
+    "id": "brand-10",
+    "name": "SonataLab",
+    "slug": "sonatalab",
+    "logoUrl": "/images/brands/sonatalab.svg",
+    "description": "Eğitim materyalleri, başlangıç setleri ve orkestra aksesuarları tasarlar.",
+    "country": "Fransa",
+    "productCount": 11,
+    "isFeatured": false
+  },
+  {
+    "id": "brand-11",
+    "name": "EkoWave",
+    "slug": "ekowave",
+    "logoUrl": "/images/brands/ekowave.svg",
+    "description": "Gitar efekt pedalları, prosesörler ve modüler stüdyo işlemcileri üreticisi.",
+    "country": "İngiltere",
+    "productCount": 10,
+    "isFeatured": false
+  },
+  {
+    "id": "brand-12",
+    "name": "Modulus",
+    "slug": "modulus",
+    "logoUrl": "/images/brands/modulus.svg",
+    "description": "Modern DJ kontrolcüler, MIDI klavyeler ve hibrit müzik üretim araçları.",
+    "country": "Kanada",
+    "productCount": 10,
+    "isFeatured": false
+  }
+]
