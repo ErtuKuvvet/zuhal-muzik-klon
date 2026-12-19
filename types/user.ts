@@ -34,6 +34,7 @@ export interface CartItem {
   originalPrice: number | null
   quantity: number
   maxStock: number
+  selectedColor?: string
 }
 
 export type OrderStatus =
