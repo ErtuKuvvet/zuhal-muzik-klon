@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Efektler">
+  <defs>
+    <linearGradient id="bg-efektler" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#27272A" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" fill="url(#bg-efektler)" />
+  <rect x="0" y="272" width="1200" height="8" fill="#FFD400" />
+  <circle cx="990" cy="140" r="190" fill="#FFD400" opacity="0.10" />
+  <g transform="translate(860, -10) scale(0.75)">
+    
+        <rect x="134" y="92" width="132" height="216" rx="14" fill="#FFFFFF" />
+        <rect x="148" y="108" width="104" height="58" rx="8" fill="#FFD400" />
+        <circle cx="170" cy="136" r="12" fill="#FFFFFF" />
+        <circle cx="200" cy="136" r="12" fill="#FFFFFF" />
+        <circle cx="230" cy="136" r="12" fill="#FFFFFF" />
+        <circle cx="200" cy="186" r="6" fill="#D92027" />
+        <rect x="156" y="220" width="88" height="68" rx="8" fill="#FFFFFF" opacity="0.14" />
+        <circle cx="200" cy="254" r="14" fill="#E5E7EB" />
+      
+  </g>
+  <text x="64" y="122" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#FFFFFF">Efektler</text>
+  <text x="64" y="168" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#D4D4D8">Analog gitar pedalları, modülasyon üniteleri ve dijital multi-efekt pros</text>
+  <rect x="64" y="196" width="120" height="6" rx="3" fill="#FFD400" />
+</svg>

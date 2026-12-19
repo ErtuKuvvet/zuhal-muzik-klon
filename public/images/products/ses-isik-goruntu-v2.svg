@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Ses, Işık &amp; Görüntü">
+  <rect width="400" height="400" fill="#FFFFFF" />
+  <circle cx="200" cy="200" r="146" fill="#FBF3F3" />
+  
+        <rect x="130" y="88" width="140" height="224" rx="14" fill="#222222" />
+        <circle cx="200" cy="148" r="30" fill="#FFFFFF" opacity="0.14" stroke="#D92027" stroke-width="4" />
+        <circle cx="200" cy="148" r="11" fill="#D92027" />
+        <circle cx="200" cy="238" r="46" fill="#FFFFFF" opacity="0.12" stroke="#E5E7EB" stroke-width="3" />
+        <circle cx="200" cy="238" r="18" fill="#D92027" />
+      
+  <rect x="24" y="346" width="352" height="28" rx="14" fill="#F5F5F5" />
+  <text x="200" y="365" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#555555" text-anchor="middle" letter-spacing="0.8">SES, IŞIK &amp; GÖRÜNTÜ</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="Ses, Işık &amp; Görüntü">
+  <rect width="320" height="220" rx="12" fill="#F5F5F5" />
+  <g transform="translate(56, 2) scale(0.52)">
+    
+        <rect x="130" y="88" width="140" height="224" rx="14" fill="#1A1A1A" />
+        <circle cx="200" cy="148" r="30" fill="#FFFFFF" opacity="0.14" stroke="#FFD400" stroke-width="4" />
+        <circle cx="200" cy="148" r="11" fill="#FFD400" />
+        <circle cx="200" cy="238" r="46" fill="#FFFFFF" opacity="0.12" stroke="#E5E7EB" stroke-width="3" />
+        <circle cx="200" cy="238" r="18" fill="#FFD400" />
+      
+  </g>
+</svg>

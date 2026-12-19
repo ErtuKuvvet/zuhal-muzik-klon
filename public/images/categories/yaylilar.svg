@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="Yaylılar">
+  <rect width="320" height="220" rx="12" fill="#F4F6F8" />
+  <g transform="translate(56, 2) scale(0.52)">
+    
+        <g transform="rotate(14 200 205)">
+          <ellipse cx="200" cy="242" rx="46" ry="54" fill="#334155" />
+          <ellipse cx="200" cy="176" rx="34" ry="36" fill="#334155" />
+          <rect x="194" y="66" width="12" height="118" rx="3" fill="#1F2937" />
+          <circle cx="200" cy="58" r="11" fill="#94A3B8" />
+          <rect x="180" y="236" width="40" height="6" rx="2" fill="#94A3B8" />
+          <path d="M174 212 Q182 226 174 240" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.8"/>
+          <path d="M226 212 Q218 226 226 240" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.8"/>
+        </g>
+        <line x1="115" y1="296" x2="290" y2="112" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+      
+  </g>
+</svg>
