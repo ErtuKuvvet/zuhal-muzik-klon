@@ -38,3 +38,13 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - `components/atoms/` altında 16 bağımsız atom bileşeni (`BaseButton`, `BaseInput`, `BaseBadge`, `BaseIcon` [32 inline SVG], `BaseRating`, `BasePrice`, `BaseCheckbox`, `BaseTag`, `BaseSpinner`, `BaseSelect`, `BaseTextarea`, `BaseRadio`, `BaseAvatar`, `BaseDivider`, `BaseSkeleton`, `BaseSwitch`) `<script setup lang="ts">` ile oluşturuldu.
   - `components/molecules/` altında 14 saf molecule bileşeni (`SearchBar`, `ProductPrice`, `QuantitySelector`, `FormField`, `Breadcrumb`, `CartItem`, `ProductCard`, `FilterDropdown`, `PaginationBar`, `RatingSummary`, `AddressCard`, `ToastItem`, `CategoryCard`, `EmptyState`) yalnızca props/emit ve `../atoms/...` relative importlarıyla oluşturuldu.
   - Atomic Design bağımlılık kuralları doğrulandı: atom ve molecule katmanlarında store, composable, organism veya açık `any` / Options API kullanımı bulunmuyor.
+
+## Kayıt 5 — Firebase Eklentisi, Güvenlik Kuralları, 5 Pinia Store, 7 Composable ve 3 Middleware
+- **Tarih:** 2026-12-19
+- **Aşama:** Aşama 4 (Durum Yönetimi, Firebase & İş Mantığı Katmanı)
+- **Yapılanlar:**
+  - `plugins/firebase.client.ts` (`runtimeConfig.public` üzerinden güvenli Firebase başlatma, boş env durumunda `firebaseReady: false` ile çökmeden çalışma, tipli `$firebaseApp`, `$auth`, `$db`, `$firebaseReady` sağlama) ve 6 koleksiyonlu (`users`, `carts`, `favorites`, `addresses`, `orders`, `reviews`) `firestore.rules` oluşturuldu.
+  - `types/user.ts` içindeki `CartItem` arayüzüne opsiyonel `selectedColor?: string` alanı eklendi.
+  - Setup sözdizimiyle 5 Pinia store oluşturuldu: `ui.ts`, `catalog.ts`, `auth.ts`, `cart.ts` (misafirde `localStorage`, girişte Firestore birleştirme), `favorites.ts` (misafirde `localStorage`, girişte Firestore birleştirme).
+  - 7 composable oluşturuldu: `useAuth.ts`, `useCart.ts`, `useProducts.ts` (16 metodlu tipli Express API istemcisi), `useDebounce.ts`, `useFormValidation.ts` (giriş/kayıt/adres/ödeme doğrulama kuralları), `useToast.ts`, `useUserData.ts` (composite index gerektirmeyen `where` + JS sıralamalı Firestore CRUD).
+  - 3 SSR-güvenli route middleware oluşturuldu: `auth.ts`, `guest.ts`, `cart-not-empty.ts`.
