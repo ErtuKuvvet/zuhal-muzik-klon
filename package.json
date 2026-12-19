@@ -18,5 +18,9 @@
     "firebase": "^11.1.0",
     "nuxt": "^3.15.0",
     "pinia": "^2.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.3"
   }
 }
