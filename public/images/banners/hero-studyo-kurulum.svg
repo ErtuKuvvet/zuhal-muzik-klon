@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Ev Stüdyonu Kurmaya Hazır Mısın?">
-  <rect width="1200" height="420" fill="#1F2937" />
-  <circle cx="1032" cy="210" r="260" fill="#FFD400" opacity="0.16" />
-  <circle cx="1104" cy="105" r="118" fill="#D92027" opacity="0.18" />
-  <rect x="60" y="92" width="92" height="8" rx="4" fill="#FFD400" />
-  <text x="60" y="185" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#FFFFFF">Ev Stüdyonu Kurmaya Hazır Mısın?</text>
-  <text x="60" y="244" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#E5E7EB">Ses kartı, referans monitörü ve kondansatör mikrofonlarda %18 indirim.</text>
-  <rect x="60" y="286" width="210" height="55" rx="6" fill="#FFD400" />
-  <text x="165" y="321" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">Stüdyo Ürünleri</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Dekoratif m?zik temal? grafik">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F2937"/><stop offset="1" stop-color="#FFD400" stop-opacity="0.48"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#FFFFFF" opacity="0.16"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="url(#wash)"/><rect width="1200" height="420" fill="url(#grid)"/>
+  <circle cx="984" cy="202" r="260" fill="#FFD400" opacity="0.16"/>
+  <circle cx="1128" cy="84" r="126" fill="#C8102E" opacity="0.24"/>
+  <path d="M660 0 C816 147, 576 286, 864 420 H1200 V0 Z" fill="#FFFFFF" opacity="0.055"/>
+  <g transform="translate(948 210) scale(1.167) translate(-166 -180)">
+      <g opacity="0.82">
+        <rect x="54" y="78" width="216" height="198" rx="16" fill="#111111" stroke="#FFFFFF" stroke-width="8"/>
+        <rect x="76" y="101" width="172" height="56" rx="8" fill="#FFD400" fill-opacity="0.72"/>
+        <circle cx="104" cy="196" r="20" fill="#F2C200"/>
+        <circle cx="160" cy="196" r="20" fill="#FFFFFF"/>
+        <circle cx="216" cy="196" r="20" fill="#C8102E"/>
+        <path d="M91 240 H233" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+      </g></g>
 </svg>

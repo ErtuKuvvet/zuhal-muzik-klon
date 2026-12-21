@@ -656,20 +656,67 @@ function generateBrandBadgeSvg(brand) {
 
 function generateBannerSvg(banner, width, height) {
   const bg = banner.backgroundColor || '#111111'
-  const isLight = bg.toUpperCase() === '#F5F5F5' || bg.toUpperCase() === '#FFD400'
-  const titleColor = isLight ? '#111111' : '#FFFFFF'
-  const subColor = isLight ? '#333333' : '#E5E7EB'
   const accentColor = bg.toUpperCase() === '#FFD400' ? '#111111' : '#FFD400'
+  const scale = (height / 360).toFixed(3)
+  let instrument = `
+    <g fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.76">
+      <path d="M142 78 C96 78 70 115 77 151 C82 178 105 190 120 207 C138 228 142 267 142 288 L176 288 C176 267 180 228 198 207 C213 190 236 178 241 151 C248 115 222 78 176 78 Z" fill="${accentColor}" fill-opacity="0.52"/>
+      <path d="M159 82 L159 26 L174 26 L174 82 M166 28 L166 278" stroke="#FFFFFF"/>
+      <circle cx="166" cy="158" r="13" fill="#111111" stroke="#FFFFFF"/>
+      <path d="M143 225 H189 M142 271 H190" stroke="#111111" stroke-width="10"/>
+    </g>`
+
+  if (banner.slug.includes('piyano') || banner.slug.includes('baslangic') || banner.slug.includes('sezon')) {
+    instrument = `
+      <g transform="translate(0 42)" opacity="0.82">
+        <rect x="44" y="104" width="270" height="126" rx="12" fill="#111111" stroke="#FFFFFF" stroke-width="8"/>
+        <rect x="62" y="126" width="234" height="84" rx="4" fill="#FFFFFF"/>
+        <path d="M92 126 V177 H112 V126 M139 126 V177 H159 V126 M186 126 V177 H206 V126 M233 126 V177 H253 V126" fill="#111111"/>
+        <path d="M54 238 H304 L326 260 H32 Z" fill="${accentColor}"/>
+        <path d="M58 269 H83 M275 269 H300" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+      </g>`
+  } else if (banner.slug.includes('davul') || banner.slug.includes('firsatlar')) {
+    instrument = `
+      <g opacity="0.82" stroke="#FFFFFF" stroke-width="8">
+        <ellipse cx="176" cy="178" rx="70" ry="58" fill="#111111"/>
+        <ellipse cx="176" cy="178" rx="54" ry="43" fill="${accentColor}" fill-opacity="0.62"/>
+        <path d="M106 178 H246 M176 120 V236" fill="none"/>
+        <path d="M79 89 L132 104 M273 89 L220 104" stroke-width="13" stroke-linecap="round"/>
+        <path d="M121 233 L103 295 M231 233 L249 295" fill="none" stroke-width="11"/>
+        <circle cx="87" cy="154" r="29" fill="#111111"/>
+        <circle cx="265" cy="154" r="29" fill="#111111"/>
+      </g>`
+  } else if (banner.slug.includes('studyo') || banner.slug.includes('garanti')) {
+    instrument = `
+      <g opacity="0.82">
+        <rect x="54" y="78" width="216" height="198" rx="16" fill="#111111" stroke="#FFFFFF" stroke-width="8"/>
+        <rect x="76" y="101" width="172" height="56" rx="8" fill="${accentColor}" fill-opacity="0.72"/>
+        <circle cx="104" cy="196" r="20" fill="#F2C200"/>
+        <circle cx="160" cy="196" r="20" fill="#FFFFFF"/>
+        <circle cx="216" cy="196" r="20" fill="#C8102E"/>
+        <path d="M91 240 H233" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+      </g>`
+  }
+
   return `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXml(banner.title)}">
-  <rect width="${width}" height="${height}" fill="${bg}" />
-  <circle cx="${Math.round(width * 0.86)}" cy="${Math.round(height * 0.5)}" r="${Math.round(height * 0.62)}" fill="${accentColor}" opacity="0.16" />
-  <circle cx="${Math.round(width * 0.92)}" cy="${Math.round(height * 0.25)}" r="${Math.round(height * 0.28)}" fill="#D92027" opacity="0.18" />
-  <rect x="${Math.round(width * 0.05)}" y="${Math.round(height * 0.22)}" width="92" height="8" rx="4" fill="${accentColor}" />
-  <text x="${Math.round(width * 0.05)}" y="${Math.round(height * 0.44)}" font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(height * 0.11)}" font-weight="800" fill="${titleColor}">${escapeXml(banner.title)}</text>
-  <text x="${Math.round(width * 0.05)}" y="${Math.round(height * 0.58)}" font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(height * 0.052)}" fill="${subColor}">${escapeXml(banner.subtitle)}</text>
-  <rect x="${Math.round(width * 0.05)}" y="${Math.round(height * 0.68)}" width="210" height="${Math.round(height * 0.13)}" rx="6" fill="${accentColor}" />
-  <text x="${Math.round(width * 0.05) + 105}" y="${Math.round(height * 0.765)}" font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(height * 0.044)}" font-weight="700" fill="${bg.toUpperCase() === '#FFD400' ? '#FFFFFF' : '#111111'}" text-anchor="middle">${escapeXml(banner.ctaLabel)}</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Dekoratif müzik temalı grafik">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${bg}"/>
+      <stop offset="1" stop-color="${accentColor}" stop-opacity="0.48"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#FFFFFF" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="${width}" height="${height}" fill="url(#wash)"/>
+  <rect width="${width}" height="${height}" fill="url(#grid)"/>
+  <circle cx="${Math.round(width * 0.82)}" cy="${Math.round(height * 0.48)}" r="${Math.round(height * 0.62)}" fill="${accentColor}" opacity="0.16"/>
+  <circle cx="${Math.round(width * 0.94)}" cy="${Math.round(height * 0.2)}" r="${Math.round(height * 0.3)}" fill="#C8102E" opacity="0.24"/>
+  <path d="M${Math.round(width * 0.55)} 0 C${Math.round(width * 0.68)} ${Math.round(height * 0.35)}, ${Math.round(width * 0.48)} ${Math.round(height * 0.68)}, ${Math.round(width * 0.72)} ${height} H${width} V0 Z" fill="#FFFFFF" opacity="0.055"/>
+  <g transform="translate(${Math.round(width * 0.79)} ${Math.round(height * 0.5)}) scale(${scale}) translate(-166 -180)">
+    ${instrument}
+  </g>
 </svg>`
 }
 

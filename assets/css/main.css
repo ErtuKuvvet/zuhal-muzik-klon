@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --color-primary: #111111;
   --color-accent: #FFD400;
@@ -24,7 +28,7 @@
     background-color: var(--color-bg);
     color: var(--color-text);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   *:focus-visible {

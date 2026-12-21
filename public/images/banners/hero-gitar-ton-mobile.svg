@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Gitar, Amfi ve Pedal Üçlüsü">
-  <rect width="640" height="360" fill="#D92027" />
-  <circle cx="550" cy="180" r="223" fill="#FFD400" opacity="0.16" />
-  <circle cx="589" cy="90" r="101" fill="#D92027" opacity="0.18" />
-  <rect x="32" y="79" width="92" height="8" rx="4" fill="#FFD400" />
-  <text x="32" y="158" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#FFFFFF">Gitar, Amfi ve Pedal Üçlüsü</text>
-  <text x="32" y="209" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#E5E7EB">Tonunu bir üst seviyeye taşıyacak Kadenza ve EkoWave serileri stokta.</text>
-  <rect x="32" y="245" width="210" height="47" rx="6" fill="#FFD400" />
-  <text x="137" y="275" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">Gitarları Keşfet</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Dekoratif m?zik temal? grafik">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D92027"/><stop offset="1" stop-color="#FFD400" stop-opacity="0.48"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#FFFFFF" opacity="0.16"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#wash)"/><rect width="640" height="360" fill="url(#grid)"/>
+  <circle cx="525" cy="173" r="223" fill="#FFD400" opacity="0.16"/>
+  <circle cx="602" cy="72" r="108" fill="#C8102E" opacity="0.24"/>
+  <path d="M352 0 C435 126, 307 245, 461 360 H640 V0 Z" fill="#FFFFFF" opacity="0.055"/>
+  <g transform="translate(506 180) scale(1.000) translate(-166 -180)">
+    <g fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.76">
+      <path d="M142 78 C96 78 70 115 77 151 C82 178 105 190 120 207 C138 228 142 267 142 288 L176 288 C176 267 180 228 198 207 C213 190 236 178 241 151 C248 115 222 78 176 78 Z" fill="#FFD400" fill-opacity="0.52"/>
+      <path d="M159 82 L159 26 L174 26 L174 82 M166 28 L166 278" stroke="#FFFFFF"/>
+      <circle cx="166" cy="158" r="13" fill="#111111" stroke="#FFFFFF"/>
+      <path d="M143 225 H189 M142 271 H190" stroke="#111111" stroke-width="10"/>
+    </g></g>
 </svg>
