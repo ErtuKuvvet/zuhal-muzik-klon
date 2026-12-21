@@ -68,3 +68,14 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - Bilgilendirme sayfaları prerender/SSG, katalog sayfaları SSR olarak ayarlandı; `error.vue` 404 ve genel hata görünümü sağlıyor.
   - Ürün detayında sepet, favori, birlikte alım, teknik özellikler ve kullanıcı yorum akışları; mağaza sayfasında şehir filtresi eklendi.
   - Header'daki mağazalar bağlantısı gerçek `/stores` rotasına yönlendirildi.
+
+## Kayıt 8 — Aşama 6B Sepet, Ödeme, Kimlik Doğrulama ve Hesap Sayfaları
+- **Tarih:** 2026-12-21
+- **Aşama:** Aşama 6B (CSR Sayfaları)
+- **Araç:** GitHub Copilot
+- **Yapılanlar:**
+  - CSR sepet ve checkout akışı eklendi: ürün adedi ve sepet yönetimi, kargo eşiği ve özeti, kayıtlı teslimat adresi seçimi, kargo yöntemi ve yalnızca demo niteliğindeki kart formu; form hataları `useFormValidation` ile Türkçe gösteriliyor.
+  - Sipariş onay ekranı siparişi Firestore'dan kimliğiyle veya son sipariş olarak alıyor; checkout başarılı siparişi kaydedip sepeti temizliyor ve onay rotasına yönlendiriyor.
+  - Giriş, kayıt ve şifre sıfırlama sayfaları `auth` layout'u ve `guest` middleware'iyle oluşturuldu; Firebase hata mesajları Türkçeleştiriliyor ve iç `redirect` hedefi destekleniyor.
+  - Profil, siparişler, adresler, favoriler ve yorumlar hesap sayfaları `account` layout'u ve `auth` middleware'iyle eklendi; adres modalı, profil formu ve sipariş/favori/yorum Firestore/API akışları bağlandı.
+  - Checkout, sipariş sonucu, oturum ve hesap sayfalarının tümü Nuxt `routeRules` içinde `ssr: false` CSR rotaları olarak mevcut.
