@@ -57,3 +57,14 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - `layouts/` altında veri çekmeyen 4 layout oluşturuldu: `default.vue`, `auth.vue`, `checkout.vue` (`route.path` bazlı 1-2-3 adım göstergesiyle) ve `account.vue` (responsive sidebar grid).
   - `app.vue` kök bileşeni (`<NuxtLayout><NuxtPage /></NuxtLayout>`, `<html lang="tr">`, genel SEO meta ve `onMounted` içinde `authStore.initAuth()`, `cartStore.initCart()`, `favoritesStore.initFavorites()`) oluşturuldu.
   - Henüz `pages/` veya `error.vue` oluşturulmadı; mevcut atoms, molecules, stores, composables, middleware, plugins ve server-api dosyaları değiştirilmedi.
+
+## Kayıt 7 — Aşama 6A Katalog, Bilgilendirme Sayfaları ve Hata Ekranı
+- **Tarih:** 2026-12-21
+- **Aşama:** Aşama 6A (SSR/SSG Sayfaları)
+- **Araç:** GitHub Copilot
+- **Yapılanlar:**
+  - 15 sayfa oluşturuldu: ana sayfa; kategori, alt kategori, ürün, arama, marka, tüm markalar, kampanyalar ve mağazalar sayfaları; Hakkımızda, SSS, İletişim, Gizlilik, İade ve Kullanım Koşulları.
+  - SSR katalog rotaları `useAsyncData` ile API'ye bağlandı; ürün listeleme filtreleri, sıralama ve sayfalama URL query değerleriyle eşitlendi. Loading, empty ve retry edilebilir error durumları eklendi.
+  - Bilgilendirme sayfaları prerender/SSG, katalog sayfaları SSR olarak ayarlandı; `error.vue` 404 ve genel hata görünümü sağlıyor.
+  - Ürün detayında sepet, favori, birlikte alım, teknik özellikler ve kullanıcı yorum akışları; mağaza sayfasında şehir filtresi eklendi.
+  - Header'daki mağazalar bağlantısı gerçek `/stores` rotasına yönlendirildi.
