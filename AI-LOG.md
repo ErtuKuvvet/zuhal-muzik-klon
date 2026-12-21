@@ -79,3 +79,36 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - Giriş, kayıt ve şifre sıfırlama sayfaları `auth` layout'u ve `guest` middleware'iyle oluşturuldu; Firebase hata mesajları Türkçeleştiriliyor ve iç `redirect` hedefi destekleniyor.
   - Profil, siparişler, adresler, favoriler ve yorumlar hesap sayfaları `account` layout'u ve `auth` middleware'iyle eklendi; adres modalı, profil formu ve sipariş/favori/yorum Firestore/API akışları bağlandı.
   - Checkout, sipariş sonucu, oturum ve hesap sayfalarının tümü Nuxt `routeRules` içinde `ssr: false` CSR rotaları olarak mevcut.
+
+## Kayıt 9 — Ana Sayfa ve Ortak Bileşen Görsel/Varlık Düzeltmeleri
+- **Tarih:** 2026-12-21
+- **Aşama:** Görsel inceleme düzeltmeleri
+- **Araç:** GitHub Copilot
+- **Yapılanlar:**
+  - `server-api/data/` altındaki JSON kayıtlarında bulunan 221 görsel referansı (118 benzersiz URL) `public/images/` ile karşılaştırıldı; bozuk veya eksik varlık bulunmadı.
+  - Sekiz bannerın masaüstü ve mobil SVG'leri, gömülü başlık/açıklama/CTA içermeyen özgün geometrik ve enstrüman siluetli arka planlarla yenilendi; aynı üretim mantığı `server-api/generate-data.js` içine de alındı.
+  - `HeroCarousel` ve ana sayfa promosyonlarında başlık, açıklama ve CTA HTML katmanına taşındı; mobil kırılımda metin taşması ve kesilmesini azaltan yerleşim eklendi.
+  - Ana sayfadaki tekrarlanan üçlü hizmet şeridi kaldırıldı; tek şerit footer'da bırakıldı. Marka kutuları ve kategori kartları daha dengeli boşluk, özgün renk vurgusu ve hover durumu aldı.
+  - Header'ın 12 bağlantılı kategori çubuğundaki bağlantılara tam yükseklikte beyaz hover zemini ve siyah metin geçişi eklendi.
+
+## Kayıt 10 — Sticky Kategori Çubuğu ve Ana Sayfa Vitrin Yerleşimi
+- **Tarih:** 2026-12-21
+- **Aşama:** Yerleşim ve görsel çeşitlilik iyileştirmeleri
+- **Araç:** GitHub Copilot
+- **Yapılanlar:**
+  - Header'ın üst bilgi ve logo şeritleri normal akışta bırakıldı; kategori navigasyonu tek başına 46px minimum yüksekliğe sahip, sticky siyah çubuk olarak düzenlendi. Yatay taşmayı engelleyen `body` kuralı sticky davranışını bozmayacak `overflow-x: clip` ile değiştirildi.
+  - Ana sayfa hero alanı masaüstünde 8/4 sütunlu asimetrik düzene, mobilde dikey akışa geçirildi. Üçlü kargo, ödeme ve uzman destek şeridi hero'nun altına taşındı; footer'daki yinelenen sürüm kaldırıldı.
+  - Öne çıkanlar, çok satanlar ve yeni gelenler için her biri 4 üründen oluşan bölümler; ikonlu başlıklar ve gerçek aramaya giden “Tümünü Gör” bağlantıları eklendi. Ürün görsel alanı ve sepete ekleme düğmesi inceltilip iyileştirildi.
+  - Üç vitrin sırası kategori ve ürün adına göre gitar, piyano, akustik/elektronik davul, kondansatör mikrofon, amfi, saksafon, keman, DJ kontrolcü, kulaklık, synthesizer ve mikser ürünlerini birbirini tekrarlamadan seçiyor; tüm görseller mevcut, eşleşen yerel SVG varlıkları.
+  - Hikaye ve Akor Akademi blokları, danışmanlık çağrısı, 6 görselli kategori vitrini, PRO STÜDYO & CUSTOM KOLEKSİYON banner'ı ve footer öncesi üç koyu hızlı erişim kartı eklendi.
+
+## Kayıt 11 — Header Hesap Menüsü, Sepet ve Ürün Detay Etkileşimleri
+- **Tarih:** 2026-12-21
+- **Aşama:** Görsel ve etkileşim karşılaştırması düzeltmeleri
+- **Araç:** GitHub Copilot
+- **Yapılanlar:**
+  - Header üst bilgi şeridi beyaz zemine ve ince gri alt çizgiye geçirildi; mağaza, iletişim ve kırmızı fırsat bağlantıları eklendi. Hesabım alanına fare ve klavye odağıyla açılan giriş/kayıt ve hesap bağlantıları menüsü, demo sosyal giriş bilgilendirmesi ve çıkış eylemi eklendi.
+  - Sepete ekleme akışından mini sepeti otomatik açma kaldırıldı; ürün ekleme artık “Ürün sepete eklendi” toast bildirimi veriyor. Mini sepet yalnızca header sepet kontrolünden açılıyor.
+  - Sepet satır görselleri 80×80 kompakt boyuta getirildi; sepet özeti ve tamamla eylemi siyah/sarı vurguya uyarlandı.
+  - Ürün kartına fare yatay konumuna göre galeri görselleri arasında geçiş ve hover segment göstergesi eklendi.
+  - Ürün detay sayfası sticky görsel galerisi, ürün ve SKU bilgileri, renk seçenekleri, fiyat avantajı, mağaza/ödeme/destek bölümleri, checkbox'lı birlikte alım özeti, öne çıkan özellikler, demo video alanı, teslimat bilgileri ve dört benzer ürünle yenilendi.
