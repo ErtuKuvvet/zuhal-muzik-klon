@@ -40,6 +40,8 @@ export default defineNuxtConfig({
     '/search': { ssr: true },
     '/brand/**': { ssr: true },
     '/campaigns': { ssr: true },
+    '/brands': { ssr: true },
+    '/stores': { ssr: true },
 
     // SSG / prerender routes
     '/about': { prerender: true },

@@ -52,7 +52,7 @@ export const TOP_BAR_LEFT_LINKS: NavLinkItem[] = [
 ]
 
 export const TOP_BAR_RIGHT_LINKS: NavLinkItem[] = [
-  { label: 'Mağazalar', to: '/contact' },
+  { label: 'Mağazalar', to: '/stores' },
   { label: 'Kolay İade', to: '/returns' }
 ]
 
