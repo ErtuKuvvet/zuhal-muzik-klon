@@ -31,6 +31,13 @@ export default defineNuxtConfig({
     }
   },
 
+  nitro: {
+    prerender: {
+      concurrency: 1,
+      ignore: [/^\/(?:campaigns|search)\?/]
+    }
+  },
+
   routeRules: {
     // SSR routes
     '/': { ssr: true },

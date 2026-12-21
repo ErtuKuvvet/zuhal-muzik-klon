@@ -123,3 +123,12 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - Birincil koyu butonların hover durumu beyaz zemin/siyah yazı kontrastına geçirildi; sepet ve ürün detayındaki özel renk geçersiz kılmaları kaldırıldı.
   - Giriş ve üyelik ekranları için paylaşılan auth formu eklendi: ayrı Türkçe doğrulama durumları, demo sosyal giriş bildirimi, parola göster/gizle, giriş/kayıt ve güvenli `redirect` akışları sağlandı.
   - Auth layout'u mağazaya dönüş çubuğu ve footer olmadan, özgün AKOR MÜZİK logosu ve silik müzik terimleri watermark'ı ile yeniden düzenlendi; şifre sıfırlama kartı yeni yerleşime uyarlandı.
+
+## Kayıt 13 — SSR Hata Payload'ı ve Prerender Yarış Durumu
+- **Tarih:** 2026-12-21
+- **Aşama:** SSR 404 ve statik üretim kararlılığı
+- **Araç:** GitHub Copilot
+- **Yapılanlar:**
+  - Hata sayfası render'ında Pinia'nın `skipHydrate` payload reducer'ına verilen Nuxt `payload.error` nesnesinin null-prototype olduğu doğrulandı; Pinia `shouldHydrate` düz nesne varsayımıyla `obj.hasOwnProperty` çağırdığı için serileştirme çöküyordu. Store state'leri ve route query kaynak değildi.
+  - Server-only Nuxt plugin'i, `app:rendered` sırasında SSR payload içindeki null-prototype kayıtları normal nesnelere çeviriyor; Nuxt/H3 hata durum kodunu ve özel hata sayfası akışını değiştirmiyor.
+  - Nitro prerender eşzamanlılığı 1 olarak ayarlandı; `/campaigns?...` ve `/search?...` URL'leri crawler ignore listesine alındı, böylece filtre query'leri aynı payload cache anahtarını paralel üretmiyor.
