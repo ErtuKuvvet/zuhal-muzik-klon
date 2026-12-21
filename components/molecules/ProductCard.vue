@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { Product } from '~/types'
 import BaseBadge from '../atoms/BaseBadge.vue'
 import BaseIcon from '../atoms/BaseIcon.vue'
@@ -26,11 +26,29 @@ const emit = defineEmits<{
 const hasDiscount = computed(
   () => props.product.originalPrice !== null && props.product.discountPercent > 0
 )
+const imageIndex = ref(0)
+const isImageHovered = ref(false)
+const productImages = computed(() =>
+  props.product.images.length > 0 ? props.product.images : [props.product.thumbnailUrl]
+)
+
+function handleImageMove(event: MouseEvent) {
+  if (productImages.value.length < 2) return
+  const bounds = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  const position = Math.min(0.999, Math.max(0, (event.clientX - bounds.left) / bounds.width))
+  imageIndex.value = Math.floor(position * productImages.value.length)
+  isImageHovered.value = true
+}
+
+function resetImage() {
+  imageIndex.value = 0
+  isImageHovered.value = false
+}
 </script>
 
 <template>
   <article
-    class="group relative flex flex-col bg-white border border-[#E5E5E5] rounded hover:border-[#111111] transition-colors duration-200 overflow-hidden h-full"
+    class="group relative flex h-full flex-col overflow-hidden rounded border border-[#E5E5E5] bg-white transition-all duration-200 hover:border-[#D5D5D5] hover:shadow-md"
   >
     <!-- Top Left Round Badges -->
     <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5 pointer-events-none">
@@ -63,14 +81,20 @@ const hasDiscount = computed(
     <!-- Product Image -->
     <NuxtLink
       :to="`/product/${product.slug}`"
-      class="relative block bg-white p-4 pt-6 aspect-square overflow-hidden"
+      class="relative block aspect-[4/3] overflow-hidden border-b border-[#F5F5F5] bg-[#F5F5F5] p-4 pt-6"
+      @mousemove="handleImageMove"
+      @mouseleave="resetImage"
     >
       <img
-        :src="product.thumbnailUrl"
+        :src="productImages[imageIndex] ?? product.thumbnailUrl"
         :alt="product.name"
         loading="lazy"
-        class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+        :style="{ transform: isImageHovered ? `scale(${1.04 + imageIndex * 0.035})` : undefined }"
       />
+      <span v-if="isImageHovered && productImages.length > 1" class="absolute inset-x-4 bottom-1 flex gap-1" aria-hidden="true">
+        <span v-for="(_, index) in productImages" :key="index" class="h-0.5 flex-1 transition-colors" :class="index === imageIndex ? 'bg-[#D92027]' : 'bg-[#D5D5D5]'" />
+      </span>
       <span
         v-if="!product.inStock"
         class="absolute inset-x-3 bottom-3 bg-[#111111]/85 text-white text-[11px] font-semibold uppercase tracking-wide text-center py-1 rounded"
@@ -111,10 +135,11 @@ const hasDiscount = computed(
       <!-- Actions -->
       <div class="mt-auto pt-3 flex items-center gap-1.5">
         <BaseButton
-          variant="primary"
+          variant="outline"
           size="sm"
           full-width
           :disabled="!product.inStock"
+          class="!font-medium tracking-normal hover:!border-[#F2C200] hover:!bg-[#F2C200] hover:!text-[#111111]"
           @click="emit('add-to-cart', product)"
         >
           <BaseIcon name="cart" :size="14" />

@@ -80,7 +80,7 @@ function goToCheckout() {
 
         <!-- Desktop Dropdown Panel / Mobile Full-Height Drawer -->
         <aside
-          class="fixed inset-0 sm:inset-auto sm:top-4 sm:right-4 lg:top-[104px] lg:right-6 w-full sm:w-[400px] h-full sm:h-auto sm:max-h-[calc(100vh-120px)] bg-white sm:border sm:border-[#E5E5E5] sm:rounded shadow-2xl flex flex-col overflow-hidden"
+          class="fixed inset-0 flex h-full flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:right-4 sm:top-4 sm:h-auto sm:max-h-[calc(100vh-32px)] sm:w-[400px] sm:rounded sm:border sm:border-[#E5E5E5] lg:right-6 lg:top-[104px]"
         >
           <!-- Header -->
           <div class="flex items-center justify-between px-4 py-3.5 border-b border-[#E5E5E5] bg-white">
@@ -171,7 +171,7 @@ function goToCheckout() {
                 <BaseButton variant="outline" size="md" full-width @click="goToCart">
                   Sepete Git
                 </BaseButton>
-                <BaseButton variant="primary" size="md" full-width @click="goToCheckout">
+                <BaseButton variant="primary" size="md" full-width class="!bg-[#111111] hover:!bg-[#F2C200] hover:!text-[#111111]" @click="goToCheckout">
                   Siparişi Tamamla
                 </BaseButton>
               </div>

@@ -65,8 +65,7 @@ async function handleAddToCart() {
   if (!product) return
   await addToCart(product, {
     quantity: quantity.value,
-    selectedColor: selectedColor.value,
-    openMiniCart: true
+    selectedColor: selectedColor.value
   })
   uiStore.closeQuickView()
 }

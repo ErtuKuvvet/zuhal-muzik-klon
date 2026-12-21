@@ -112,7 +112,7 @@ async function clearCart() {
         </div>
       </section>
 
-      <aside class="lg:col-span-4 space-y-4">
+      <aside class="lg:col-span-4 lg:sticky lg:top-16">
         <CheckoutSummary
           :items="items"
           :subtotal="subtotal"
@@ -122,7 +122,7 @@ async function clearCart() {
           :show-items="false"
         >
           <div class="grid gap-2">
-            <BaseButton variant="primary" size="md" full-width @click="navigateTo('/checkout')">
+            <BaseButton variant="primary" size="md" full-width class="!bg-[#111111] hover:!bg-[#F2C200] hover:!text-[#111111]" @click="navigateTo('/checkout')">
               Siparişi Tamamla
             </BaseButton>
             <BaseButton variant="outline" size="md" full-width @click="navigateTo('/')">

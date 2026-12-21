@@ -13,6 +13,8 @@ import { useFavoritesStore } from '~/stores/favorites'
 import { useUiStore } from '~/stores/ui'
 import { useDebounce } from '~/composables/useDebounce'
 import { useProducts } from '~/composables/useProducts'
+import { useAuth } from '~/composables/useAuth'
+import { useToast } from '~/composables/useToast'
 import type { SearchSuggestionItem } from '~/components/molecules/SearchBar.vue'
 
 const route = useRoute()
@@ -20,6 +22,8 @@ const authStore = useAuthStore()
 const cartStore = useCartStore()
 const favoritesStore = useFavoritesStore()
 const uiStore = useUiStore()
+const { logout, error: authError } = useAuth()
+const toast = useToast()
 const { getSearchSuggestions } = useProducts()
 
 const { isAuthenticated, user } = storeToRefs(authStore)
@@ -141,8 +145,22 @@ function handleAccountClick() {
   if (isAuthenticated.value) {
     navigateTo('/account')
   } else {
-    uiStore.openLoginModal()
+    navigateTo('/login')
   }
+}
+
+function showSocialLoginNotice() {
+  toast.info('Sosyal giriş bu demo sürümünde kapalıdır, lütfen e-posta ile giriş yapın.')
+}
+
+async function handleLogout() {
+  await logout()
+  if (authError.value) {
+    toast.error('Çıkış yapılamadı', authError.value)
+    return
+  }
+  toast.success('Oturumunuz kapatıldı')
+  await navigateTo('/')
 }
 
 function isCategoryActive(slug: string): boolean {
@@ -151,18 +169,24 @@ function isCategoryActive(slug: string): boolean {
 </script>
 
 <template>
-  <header class="w-full sticky top-0 z-40 bg-white border-b border-[#E5E5E5]">
+  <header class="w-full border-b border-[#E5E5E5] bg-white">
     <!-- Tier 1: Top Utility Bar -->
-    <div class="bg-[#111111] text-white">
+    <div class="border-b border-gray-100 bg-white text-[#444444]">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-8 flex items-center justify-between text-[11px] font-medium uppercase tracking-wider">
         <div class="flex items-center gap-4">
           <NuxtLink
             v-for="link in TOP_BAR_LEFT_LINKS"
             :key="link.to + link.label"
             :to="link.to"
-            class="text-white/85 hover:text-[#FFD400] transition-colors whitespace-nowrap"
+            :class="[
+              'whitespace-nowrap text-[#444444] transition-colors hover:text-[#111111]',
+              link.label === 'Bakım ve Onarım' ? 'hidden sm:inline' : ''
+            ]"
           >
             {{ link.label }}
+          </NuxtLink>
+          <NuxtLink to="/contact" class="hidden whitespace-nowrap text-[#444444] transition-colors hover:text-[#111111] sm:inline">
+            İletişim
           </NuxtLink>
         </div>
         <div class="flex items-center gap-4">
@@ -170,9 +194,15 @@ function isCategoryActive(slug: string): boolean {
             v-for="link in TOP_BAR_RIGHT_LINKS"
             :key="link.to + link.label"
             :to="link.to"
-            class="text-white/85 hover:text-[#FFD400] transition-colors whitespace-nowrap"
+            :class="[
+              'whitespace-nowrap text-[#444444] transition-colors hover:text-[#111111]',
+              link.label === 'Kolay İade' ? 'hidden sm:inline' : ''
+            ]"
           >
             {{ link.label }}
+          </NuxtLink>
+          <NuxtLink to="/campaigns" class="whitespace-nowrap font-extrabold text-[#D92027] transition-colors hover:text-[#111111]">
+            Fırsatlar
           </NuxtLink>
         </div>
       </div>
@@ -251,24 +281,55 @@ function isCategoryActive(slug: string): boolean {
         <!-- Right Action Icons -->
         <div class="ml-auto lg:ml-0 flex items-center gap-1 sm:gap-2 shrink-0">
           <!-- Account -->
-          <button
-            type="button"
-            class="inline-flex flex-col items-center justify-center px-2 py-1.5 rounded text-[#111111] hover:bg-[#F5F5F5] transition-colors cursor-pointer min-w-[44px]"
-            :aria-label="isAuthenticated ? 'Hesabıma git' : 'Giriş yap'"
-            @click="handleAccountClick"
-          >
-            <BaseIcon name="user" :size="20" />
-            <ClientOnly>
-              <span class="hidden sm:block text-[10px] font-bold uppercase tracking-wide mt-0.5 max-w-[68px] truncate">
-                {{ displayUserLabel }}
-              </span>
-              <template #fallback>
-                <span class="hidden sm:block text-[10px] font-bold uppercase tracking-wide mt-0.5">
-                  Hesabım
+          <div class="group relative">
+            <button
+              type="button"
+              class="inline-flex min-w-[44px] cursor-pointer flex-col items-center justify-center rounded px-2 py-1.5 text-[#111111] transition-colors hover:bg-[#F5F5F5]"
+              :aria-label="isAuthenticated ? 'Hesabıma git' : 'Giriş yap'"
+              aria-haspopup="true"
+              @click="handleAccountClick"
+            >
+              <BaseIcon name="user" :size="20" />
+              <ClientOnly>
+                <span class="mt-0.5 hidden max-w-[68px] truncate text-[10px] font-bold uppercase tracking-wide sm:block">
+                  {{ displayUserLabel }}
                 </span>
+                <template #fallback>
+                  <span class="mt-0.5 hidden text-[10px] font-bold uppercase tracking-wide sm:block">Hesabım</span>
+                </template>
+              </ClientOnly>
+            </button>
+            <div class="invisible absolute right-0 top-full z-50 w-64 rounded border border-[#E5E5E5] bg-white p-4 opacity-0 shadow-xl transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <template v-if="isAuthenticated">
+                <p class="mb-3 truncate text-sm font-bold text-[#111111]">{{ user?.displayName || 'Hesabım' }}</p>
+                <nav aria-label="Hesap menüsü" class="space-y-1 border-b border-[#E5E5E5] pb-3">
+                  <NuxtLink v-for="item in [
+                    { label: 'Hesabım', to: '/account' },
+                    { label: 'Siparişlerim', to: '/account/orders' },
+                    { label: 'Adreslerim', to: '/account/addresses' },
+                    { label: 'Favorilerim', to: '/account/favorites' },
+                    { label: 'Yorumlarım', to: '/account/reviews' }
+                  ]" :key="item.to" :to="item.to" class="block rounded px-2 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#D92027]">
+                    {{ item.label }}
+                  </NuxtLink>
+                </nav>
+                <button type="button" class="mt-3 w-full rounded px-2 py-2 text-left text-sm font-semibold text-[#D92027] hover:bg-[#F5F5F5]" @click="handleLogout">
+                  Çıkış Yap
+                </button>
               </template>
-            </ClientOnly>
-          </button>
+              <template v-else>
+                <NuxtLink to="/login" class="block w-full rounded bg-[#F2C200] px-4 py-2.5 text-center text-sm font-extrabold text-[#111111] transition-colors hover:bg-[#E5B900]">
+                  GİRİŞ YAP
+                </NuxtLink>
+                <NuxtLink to="/register" class="mt-2 block w-full rounded border border-[#D5D5D5] px-4 py-2.5 text-center text-sm font-bold text-[#111111] transition-colors hover:bg-[#F5F5F5]">
+                  ÜYE OL
+                </NuxtLink>
+                <div class="my-3 flex items-center gap-2 text-[11px] text-[#888888]"><span class="h-px flex-1 bg-[#E5E5E5]" /><span>ya da</span><span class="h-px flex-1 bg-[#E5E5E5]" /></div>
+                <button type="button" class="w-full rounded bg-[#111111] px-4 py-2 text-sm font-semibold text-white hover:bg-[#333333]" @click="showSocialLoginNotice">Google</button>
+                <button type="button" class="mt-2 w-full rounded bg-[#1877F2] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1669D8]" @click="showSocialLoginNotice">Facebook</button>
+              </template>
+            </div>
+          </div>
 
           <!-- Favorites -->
           <NuxtLink
@@ -330,26 +391,27 @@ function isCategoryActive(slug: string): boolean {
       </div>
     </div>
 
-    <!-- Tier 3: Desktop 12-Link Black Category Bar -->
+  </header>
+
+  <!-- Tier 3: Desktop 12-Link Black Category Bar -->
     <nav
       aria-label="Ürün kategorileri"
-      class="hidden lg:block bg-[#111111] text-white border-t border-white/10"
+      class="sticky top-0 z-40 hidden min-h-[46px] border-t border-white/10 bg-[#111111] text-white lg:block"
     >
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-6 flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+      <div class="mx-auto flex min-h-[46px] max-w-[1440px] items-stretch justify-between gap-1 overflow-x-auto px-4 no-scrollbar lg:px-6">
         <NuxtLink
           v-for="cat in HEADER_CATEGORY_LINKS"
           :key="cat.slug"
           :to="cat.to"
           :class="[
-            'py-2.5 px-2 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap transition-colors border-b-2',
+            'inline-flex self-stretch items-center whitespace-nowrap border-b-2 px-3.5 py-3 text-xs font-semibold uppercase tracking-wide transition-colors hover:bg-white hover:text-[#111111]',
             isCategoryActive(cat.slug)
               ? 'text-[#FFD400] border-[#FFD400]'
-              : 'text-white border-transparent hover:text-[#FFD400]'
+              : 'text-white border-transparent'
           ]"
         >
           {{ cat.name }}
         </NuxtLink>
       </div>
     </nav>
-  </header>
 </template>

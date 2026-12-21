@@ -1,19 +1,16 @@
 import { storeToRefs } from 'pinia'
 import type { Product } from '~/types'
 import { useCartStore } from '~/stores/cart'
-import { useUiStore } from '~/stores/ui'
 import { useToast } from './useToast'
 
 export interface AddToCartOptions {
   quantity?: number
   selectedColor?: string
-  openMiniCart?: boolean
   silent?: boolean
 }
 
 export function useCart() {
   const cartStore = useCartStore()
-  const uiStore = useUiStore()
   const toast = useToast()
 
   const { items, isLoading, isInitialized, totalItems, subtotal, shippingCost, total, isEmpty } =
@@ -34,11 +31,7 @@ export function useCart() {
     await cartStore.addItem(product, options.quantity ?? 1, options.selectedColor)
 
     if (!options.silent) {
-      toast.success('Sepete eklendi', product.name)
-    }
-
-    if (options.openMiniCart) {
-      uiStore.openMiniCart()
+      toast.success('Ürün sepete eklendi', product.name)
     }
   }
 

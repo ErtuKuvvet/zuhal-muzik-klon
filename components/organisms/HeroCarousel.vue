@@ -92,14 +92,14 @@ watch(
     @mouseleave="isPaused = false"
   >
     <!-- Loading State -->
-    <div v-if="loading" class="w-full aspect-[16/9] md:aspect-[21/7] bg-[#EAEAEA] animate-pulse">
+    <div v-if="loading" class="w-full aspect-[5/4] bg-[#EAEAEA] animate-pulse sm:aspect-[16/9] md:aspect-[21/7]">
       <BaseSkeleton width="100%" height="100%" rounded="none" />
     </div>
 
     <!-- Empty State -->
     <div
       v-else-if="activeBanners.length === 0"
-      class="w-full aspect-[16/8] md:aspect-[21/6] flex flex-col items-center justify-center bg-[#F5F5F5] text-center px-6"
+      class="flex w-full aspect-[5/4] flex-col items-center justify-center bg-[#F5F5F5] px-6 text-center sm:aspect-[16/9] md:aspect-[21/6]"
     >
       <BaseIcon name="package" :size="32" class="text-[#888888] mb-2" />
       <p class="text-sm font-semibold text-[#111111]">Şu anda aktif vitrin kampanyası bulunmuyor.</p>
@@ -117,7 +117,7 @@ watch(
         <div
           v-for="banner in activeBanners"
           :key="banner.id"
-          class="relative w-full shrink-0 aspect-[16/9] md:aspect-[21/7]"
+          class="relative w-full shrink-0 aspect-[5/4] sm:aspect-[16/9] md:aspect-[21/7]"
           :style="{ backgroundColor: banner.backgroundColor || '#111111' }"
         >
           <picture class="block w-full h-full">
@@ -128,29 +128,31 @@ watch(
             />
             <img
               :src="banner.imageUrl"
-              :alt="banner.title"
+              alt=""
+              aria-hidden="true"
               class="w-full h-full object-cover"
             />
           </picture>
 
           <!-- Overlay Content -->
-          <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent flex items-end md:items-center">
-            <div class="p-5 sm:p-8 lg:p-12 max-w-xl text-white">
-              <h2 class="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight">
+          <div class="absolute inset-0 flex items-center bg-gradient-to-r from-black/80 via-black/55 to-black/5">
+            <div class="w-full max-w-full translate-y-3 px-8 py-3 text-white sm:max-w-2xl sm:translate-y-0 sm:px-8 sm:py-10 lg:px-14">
+              <h2 class="text-base font-black leading-tight tracking-tight sm:text-3xl lg:text-4xl">
                 {{ banner.title }}
               </h2>
               <p
                 v-if="banner.subtitle"
-                class="mt-2 text-xs sm:text-sm lg:text-base text-white/90 line-clamp-2"
+                class="mt-1.5 line-clamp-2 text-[11px] text-white/90 sm:mt-2 sm:text-sm lg:text-base"
               >
                 {{ banner.subtitle }}
               </p>
-              <div v-if="banner.ctaLabel" class="mt-4">
-                <NuxtLink :to="banner.targetUrl">
-                  <BaseButton variant="accent" size="sm" class="sm:!px-5 sm:!py-2.5 sm:!text-sm">
-                    <span>{{ banner.ctaLabel }}</span>
-                    <BaseIcon name="arrow-right" :size="15" />
-                  </BaseButton>
+              <div v-if="banner.ctaLabel" class="mt-2 sm:mt-4">
+                <NuxtLink
+                  :to="banner.targetUrl"
+                  class="inline-flex max-w-full items-center gap-1.5 rounded bg-[#F2C200] px-3 py-2 text-xs font-bold text-[#111111] transition-colors hover:bg-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
+                >
+                  <span class="whitespace-nowrap">{{ banner.ctaLabel }}</span>
+                  <BaseIcon name="arrow-right" :size="15" class="shrink-0" />
                 </NuxtLink>
               </div>
             </div>
@@ -162,7 +164,7 @@ watch(
       <template v-if="hasMultiple">
         <button
           type="button"
-          class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 text-[#111111] border border-[#E5E5E5] flex items-center justify-center hover:bg-[#FFD400] hover:border-[#FFD400] transition-colors cursor-pointer"
+          class="absolute left-3 top-1/2 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-white/90 text-[#111111] transition-colors hover:border-[#FFD400] hover:bg-[#FFD400] sm:flex sm:h-10 sm:w-10"
           aria-label="Önceki slayt"
           @click="prevSlide"
         >
@@ -170,7 +172,7 @@ watch(
         </button>
         <button
           type="button"
-          class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 text-[#111111] border border-[#E5E5E5] flex items-center justify-center hover:bg-[#FFD400] hover:border-[#FFD400] transition-colors cursor-pointer"
+          class="absolute right-3 top-1/2 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-white/90 text-[#111111] transition-colors hover:border-[#FFD400] hover:bg-[#FFD400] sm:flex sm:h-10 sm:w-10"
           aria-label="Sonraki slayt"
           @click="nextSlide"
         >
@@ -179,7 +181,7 @@ watch(
 
         <!-- Dots -->
         <div
-          class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full"
+          class="absolute right-3 top-2 flex items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-sm sm:bottom-3 sm:left-1/2 sm:right-auto sm:top-auto sm:-translate-x-1/2"
           role="tablist"
           aria-label="Slayt seçimi"
         >

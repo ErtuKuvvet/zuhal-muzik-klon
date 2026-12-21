@@ -60,7 +60,7 @@ function increaseQty() {
       :to="`/product/${item.slug}`"
       :class="[
         'shrink-0 bg-white border border-[#E5E5E5] rounded overflow-hidden flex items-center justify-center',
-        compact ? 'w-16 h-16' : 'w-24 h-24'
+        'h-20 w-20'
       ]"
     >
       <img

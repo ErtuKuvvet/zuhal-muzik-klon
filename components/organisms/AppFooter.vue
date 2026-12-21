@@ -30,53 +30,6 @@ function handleNewsletterSubmit() {
 
 <template>
   <footer class="w-full mt-12 border-t border-[#E5E5E5]">
-    <!-- Trust & Value Columns -->
-    <section class="bg-white border-b border-[#E5E5E5]">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0 text-[#111111]">
-            <BaseIcon name="check" :size="20" />
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold uppercase tracking-wide text-[#111111]">
-              %100 Memnuniyet Sözü
-            </h3>
-            <p class="mt-1.5 text-xs text-[#555555] leading-relaxed">
-              Alışverişinizin her adımında koşulsuz memnuniyetiniz önceliğimizdir. 15 gün içinde kolay iade ve değişim güvencesiyle güvenle sipariş verin.
-            </p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0 text-[#111111]">
-            <BaseIcon name="shield" :size="20" />
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold uppercase tracking-wide text-[#111111]">
-              Herkes İçin Müzik
-            </h3>
-            <p class="mt-1.5 text-xs text-[#555555] leading-relaxed">
-              İlk enstrümanını seçen başlangıç seviyesi müzisyenlerden sahne ve stüdyo profesyonellerine kadar her bütçeye uygun özenle seçilmiş modeller.
-            </p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0 text-[#111111]">
-            <BaseIcon name="truck" :size="20" />
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold uppercase tracking-wide text-[#111111]">
-              Seçkin Markalar
-            </h3>
-            <p class="mt-1.5 text-xs text-[#555555] leading-relaxed">
-              Güvenilir enstrüman ve ses teknolojisi üreticilerini sigortalı teslimat, özenli paketleme ve satış sonrası teknik destekle kapınıza ulaştırıyoruz.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Secondary Search / Newsletter Strip -->
     <section class="bg-[#F5F5F5] border-b border-[#E5E5E5]">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-6 py-10">
