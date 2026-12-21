@@ -48,3 +48,12 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - Setup sözdizimiyle 5 Pinia store oluşturuldu: `ui.ts`, `catalog.ts`, `auth.ts`, `cart.ts` (misafirde `localStorage`, girişte Firestore birleştirme), `favorites.ts` (misafirde `localStorage`, girişte Firestore birleştirme).
   - 7 composable oluşturuldu: `useAuth.ts`, `useCart.ts`, `useProducts.ts` (16 metodlu tipli Express API istemcisi), `useDebounce.ts`, `useFormValidation.ts` (giriş/kayıt/adres/ödeme doğrulama kuralları), `useToast.ts`, `useUserData.ts` (composite index gerektirmeyen `where` + JS sıralamalı Firestore CRUD).
   - 3 SSR-güvenli route middleware oluşturuldu: `auth.ts`, `guest.ts`, `cart-not-empty.ts`.
+
+## Kayıt 6 — 13 Organism Bileşeni, 4 Layout ve `app.vue`
+- **Tarih:** 2026-12-21
+- **Aşama:** Aşama 5 (Organism, Layout ve Uygulama Kabuğu)
+- **Yapılanlar:**
+  - `components/organisms/` altında 13 organism bileşeni (`<script setup lang="ts">`, sıfır açık `any`, sıfır Options API) oluşturuldu: `AppHeader` (3 katlı header, özgün SVG AKOR MÜZİK logosu, debounced canlı arama önerileri, SSR-güvenli `<ClientOnly>` sayaçlar, 12 linkli siyah kategori çubuğu), `AppFooter` (3 güven sütunu, arama şeridi, koyu gövde, `FOOTER_COLUMNS`, bülten formu), `HeroCarousel` (masaüstü/mobil banner, ok/nokta kontrolleri, client autoplay, yükleme/boş durum), `ProductGrid` (4/5 sütunlu responsive ızgara, skeleton/hata/boş durum ve store bağlantıları), `FilterBar` (masaüstü yatay filtre çubuğu + `BaseTag` etiketleri, mobil/tablet çekmece filtre paneli), `MiniCartDrawer` (masaüstünde açılır panel, mobilde tam ekran çekmece, ücretsiz kargo ilerleme çubuğu), `MobileMenuDrawer`, `LoginModal`, `AddressModal`, `QuickViewModal`, `ToastContainer`, `CheckoutSummary` ve `AccountSidebar`.
+  - `layouts/` altında veri çekmeyen 4 layout oluşturuldu: `default.vue`, `auth.vue`, `checkout.vue` (`route.path` bazlı 1-2-3 adım göstergesiyle) ve `account.vue` (responsive sidebar grid).
+  - `app.vue` kök bileşeni (`<NuxtLayout><NuxtPage /></NuxtLayout>`, `<html lang="tr">`, genel SEO meta ve `onMounted` içinde `authStore.initAuth()`, `cartStore.initCart()`, `favoritesStore.initFavorites()`) oluşturuldu.
+  - Henüz `pages/` veya `error.vue` oluşturulmadı; mevcut atoms, molecules, stores, composables, middleware, plugins ve server-api dosyaları değiştirilmedi.
