@@ -53,14 +53,14 @@ function increaseQty() {
   <article
     :class="[
       'flex bg-white border border-[#E5E5E5] rounded',
-      compact ? 'gap-3 p-3' : 'flex-col sm:flex-row sm:items-center gap-4 p-4'
+      compact ? 'items-center gap-3 p-2.5' : 'flex-col sm:flex-row sm:items-center gap-4 p-4'
     ]"
   >
     <NuxtLink
       :to="`/product/${item.slug}`"
       :class="[
         'shrink-0 bg-white border border-[#E5E5E5] rounded overflow-hidden flex items-center justify-center',
-        'h-20 w-20'
+        compact ? 'h-16 w-16' : 'h-20 w-20'
       ]"
     >
       <img
@@ -96,32 +96,41 @@ function increaseQty() {
         />
       </div>
 
-      <div v-if="compact" class="flex items-center justify-between gap-2 mt-2">
-        <div class="inline-flex items-center border border-[#E5E5E5] bg-white rounded overflow-hidden select-none">
-          <button
-            type="button"
-            :disabled="item.quantity <= 1"
-            class="inline-flex items-center justify-center w-7 h-7 text-[#111111] hover:bg-[#F5F5F5] disabled:text-[#888888] disabled:cursor-not-allowed transition-colors cursor-pointer"
-            aria-label="Adedi azalt"
-            @click="decreaseQty"
-          >
-            <BaseIcon name="minus" :size="12" />
-          </button>
-          <span class="inline-flex items-center justify-center min-w-[28px] h-7 text-xs px-1.5 font-semibold text-[#111111] tabular-nums border-x border-[#E5E5E5]">
-            {{ item.quantity }}
-          </span>
-          <button
-            type="button"
-            :disabled="item.quantity >= Math.max(1, item.maxStock)"
-            class="inline-flex items-center justify-center w-7 h-7 text-[#111111] hover:bg-[#F5F5F5] disabled:text-[#888888] disabled:cursor-not-allowed transition-colors cursor-pointer"
-            aria-label="Adedi artır"
-            @click="increaseQty"
-          >
-            <BaseIcon name="plus" :size="12" />
-          </button>
-        </div>
-        <BasePrice :amount="lineTotal" variant="default" class="!text-xs" />
+      <BasePrice v-if="compact" :amount="lineTotal" variant="default" class="mt-1 !text-xs" />
+    </div>
+
+    <div v-if="compact" class="flex shrink-0 flex-col items-end gap-1.5">
+      <div class="inline-flex items-center border border-[#E5E5E5] bg-white rounded overflow-hidden select-none">
+        <button
+          type="button"
+          :disabled="item.quantity <= 1"
+          class="inline-flex items-center justify-center w-6 h-7 text-[#111111] hover:bg-[#F5F5F5] disabled:text-[#888888] disabled:cursor-not-allowed transition-colors cursor-pointer"
+          aria-label="Adedi azalt"
+          @click="decreaseQty"
+        >
+          <BaseIcon name="minus" :size="11" />
+        </button>
+        <span class="inline-flex items-center justify-center min-w-[25px] h-7 text-xs px-1 font-semibold text-[#111111] tabular-nums border-x border-[#E5E5E5]">
+          {{ item.quantity }}
+        </span>
+        <button
+          type="button"
+          :disabled="item.quantity >= Math.max(1, item.maxStock)"
+          class="inline-flex items-center justify-center w-6 h-7 text-[#111111] hover:bg-[#F5F5F5] disabled:text-[#888888] disabled:cursor-not-allowed transition-colors cursor-pointer"
+          aria-label="Adedi artır"
+          @click="increaseQty"
+        >
+          <BaseIcon name="plus" :size="11" />
+        </button>
       </div>
+      <button
+        type="button"
+        class="p-1 text-[#888888] hover:text-[#D92027] transition-colors cursor-pointer"
+        aria-label="Ürünü kaldır"
+        @click="emit('remove', item.productId)"
+      >
+        <BaseIcon name="close" :size="13" />
+      </button>
     </div>
 
     <div
@@ -170,14 +179,5 @@ function increaseQty() {
       </button>
     </div>
 
-    <button
-      v-else
-      type="button"
-      class="self-start p-1 text-[#888888] hover:text-[#D92027] transition-colors cursor-pointer shrink-0"
-      aria-label="Ürünü kaldır"
-      @click="emit('remove', item.productId)"
-    >
-      <BaseIcon name="close" :size="14" />
-    </button>
   </article>
 </template>

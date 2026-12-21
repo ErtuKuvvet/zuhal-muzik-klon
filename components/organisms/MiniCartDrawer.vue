@@ -51,11 +51,6 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', handleKeydown)
 })
 
-function goToCart() {
-  uiStore.closeMiniCart()
-  navigateTo('/cart')
-}
-
 function goToCheckout() {
   uiStore.closeMiniCart()
   navigateTo('/checkout')
@@ -65,25 +60,26 @@ function goToCheckout() {
 <template>
   <ClientOnly>
     <Teleport to="body">
-      <div
-        v-if="isMiniCartOpen"
-        class="fixed inset-0 z-50"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mini Sepet"
-      >
+      <Transition name="mini-cart-overlay" appear>
+        <div
+          v-if="isMiniCartOpen"
+          class="fixed inset-0 z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mini Sepet"
+        >
         <!-- Backdrop -->
         <div
-          class="fixed inset-0 bg-black/45 transition-opacity"
+          class="fixed inset-0 bg-black/50"
           @click="uiStore.closeMiniCart()"
         />
 
-        <!-- Desktop Dropdown Panel / Mobile Full-Height Drawer -->
+        <!-- Compact quick-preview panel -->
         <aside
-          class="fixed inset-0 flex h-full flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:right-4 sm:top-4 sm:h-auto sm:max-h-[calc(100vh-32px)] sm:w-[400px] sm:rounded sm:border sm:border-[#E5E5E5] lg:right-6 lg:top-[104px]"
+          class="mini-cart-panel fixed inset-y-0 right-0 z-10 flex h-dvh w-full flex-col overflow-hidden bg-white shadow-2xl sm:w-[44vw] sm:min-w-[460px] sm:max-w-[680px]"
         >
           <!-- Header -->
-          <div class="flex items-center justify-between px-4 py-3.5 border-b border-[#E5E5E5] bg-white">
+          <div class="flex shrink-0 items-center justify-between border-b border-[#E5E5E5] bg-white px-6 py-3.5 sm:px-8">
             <div class="flex items-baseline gap-2">
               <h2 class="text-base font-black uppercase tracking-tight text-[#111111]">
                 Sepetim
@@ -103,7 +99,7 @@ function goToCheckout() {
           </div>
 
           <!-- Empty State -->
-          <div v-if="isEmpty" class="flex-1 flex items-center justify-center p-6">
+          <div v-if="isEmpty" class="flex min-h-0 flex-1 items-center justify-center p-6">
             <EmptyState
               icon="cart"
               title="Sepetiniz şu an boş"
@@ -117,7 +113,7 @@ function goToCheckout() {
           <!-- Filled State -->
           <template v-else>
             <!-- Free Shipping Progress -->
-            <div class="px-4 py-2.5 bg-[#F5F5F5] border-b border-[#E5E5E5]">
+            <div class="shrink-0 border-b border-[#E5E5E5] bg-[#F5F5F5] px-6 py-2.5 sm:px-8">
               <div class="flex items-center gap-2 text-xs text-[#111111]">
                 <BaseIcon name="truck" :size="15" class="shrink-0" />
                 <span v-if="remainingForFreeShipping > 0">
@@ -136,49 +132,85 @@ function goToCheckout() {
             </div>
 
             <!-- Items List -->
-            <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
+            <div class="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-6 py-3 sm:px-8">
               <CartItem
                 v-for="entry in items"
                 :key="`${entry.productId}-${entry.selectedColor || 'default'}`"
                 :item="mapToCartItemProps(entry)"
                 compact
+                class="mini-cart-item"
                 @update-quantity="(_, qty) => updateQuantity(entry.productId, entry.selectedColor, qty)"
                 @remove="() => removeFromCart(entry.productId, entry.selectedColor)"
               />
             </div>
 
             <!-- Summary Footer -->
-            <div class="p-4 border-t border-[#E5E5E5] bg-white space-y-3">
-              <div class="space-y-1.5 text-xs">
+            <div class="mt-auto shrink-0 space-y-3 border-t border-[#E5E5E5] bg-white px-6 py-4 sm:px-8">
+              <div class="space-y-1.5 border-y border-[#E5E5E5] py-2 text-xs">
                 <div class="flex items-center justify-between text-[#555555]">
-                  <span>Ara Toplam</span>
+                  <span class="font-semibold uppercase tracking-wide">Ara Toplam</span>
                   <span class="font-semibold text-[#111111] tabular-nums">{{ formatPrice(subtotal) }}</span>
                 </div>
                 <div class="flex items-center justify-between text-[#555555]">
-                  <span>Kargo</span>
+                  <span class="font-semibold uppercase tracking-wide">Kargo</span>
                   <span :class="['font-bold', shippingCost === 0 ? 'text-emerald-700' : 'text-[#111111] tabular-nums']">
                     {{ shippingCost === 0 ? 'ÜCRETSİZ' : formatPrice(shippingCost) }}
                   </span>
                 </div>
-                <BaseDivider class="my-1.5" />
                 <div class="flex items-center justify-between text-sm">
-                  <span class="font-extrabold text-[#111111]">Toplam <span class="text-[10px] font-normal text-[#888888]">(KDV Dahil)</span></span>
+                  <span class="font-extrabold uppercase text-[#111111]">Toplam <span class="text-[10px] font-normal normal-case text-[#888888]">(KDV Dahil)</span></span>
                   <BasePrice :amount="total" variant="default" class="!text-base !font-extrabold" />
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
-                <BaseButton variant="outline" size="md" full-width @click="goToCart">
-                  Sepete Git
-                </BaseButton>
-                <BaseButton variant="primary" size="md" full-width class="!bg-[#111111] hover:!bg-[#F2C200] hover:!text-[#111111]" @click="goToCheckout">
-                  Siparişi Tamamla
-                </BaseButton>
-              </div>
+              <BaseButton
+                variant="primary"
+                size="md"
+                full-width
+                class="!border-[#111111] !bg-[#111111] !text-white transition-colors hover:!border-[#111111] hover:!bg-white hover:!text-[#111111]"
+                @click="goToCheckout"
+              >
+                ALIŞVERİŞİ TAMAMLA
+              </BaseButton>
             </div>
           </template>
         </aside>
-      </div>
+        </div>
+      </Transition>
     </Teleport>
   </ClientOnly>
 </template>
+
+<style scoped>
+.mini-cart-overlay-enter-active,
+.mini-cart-overlay-leave-active {
+  transition: opacity 280ms ease;
+}
+
+.mini-cart-overlay-enter-from,
+.mini-cart-overlay-leave-to {
+  opacity: 0;
+}
+
+.mini-cart-overlay-enter-active .mini-cart-panel,
+.mini-cart-overlay-leave-active .mini-cart-panel {
+  transition: transform 280ms ease;
+}
+
+.mini-cart-overlay-enter-from .mini-cart-panel,
+.mini-cart-overlay-leave-to .mini-cart-panel {
+  transform: translateX(100%);
+}
+
+.mini-cart-item :deep(> a:first-child) {
+  width: 5rem;
+  height: 5rem;
+}
+
+@media (min-width: 640px) {
+  .mini-cart-item :deep(> a:first-child) {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+</style>

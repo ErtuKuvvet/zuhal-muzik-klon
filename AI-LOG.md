@@ -112,3 +112,14 @@ Bu dosya, proje boyunca yapay zeka desteğiyle gerçekleştirilen aşamaları kr
   - Sepet satır görselleri 80×80 kompakt boyuta getirildi; sepet özeti ve tamamla eylemi siyah/sarı vurguya uyarlandı.
   - Ürün kartına fare yatay konumuna göre galeri görselleri arasında geçiş ve hover segment göstergesi eklendi.
   - Ürün detay sayfası sticky görsel galerisi, ürün ve SKU bilgileri, renk seçenekleri, fiyat avantajı, mağaza/ödeme/destek bölümleri, checkbox'lı birlikte alım özeti, öne çıkan özellikler, demo video alanı, teslimat bilgileri ve dört benzer ürünle yenilendi.
+
+## Kayıt 12 — Kompakt Mini Sepet ve Auth Ekranı Yenilemesi
+- **Tarih:** 2026-12-21
+- **Aşama:** Görsel referans uyarlaması
+- **Araç:** GitHub Copilot
+- **Yapılanlar:**
+  - Mini sepet sağ üstte açılan, 420px genişlik ve %85 viewport yüksekliğiyle sınırlı kompakt panele dönüştürüldü; ürün listesi doğal içeriğine göre boyutlanıyor ve satırlar küçük görsel, fiyat, adet ve kaldırma kontrolüyle sadeleştirildi.
+  - “Sepete Git” mini sepet eylemi kaldırıldı; dolu sepette tek tam genişlikli “ALIŞVERİŞİ TAMAMLA” düğmesi `/checkout` rotasına giderken boş sepet ürün keşif bağlantısını koruyor.
+  - Birincil koyu butonların hover durumu beyaz zemin/siyah yazı kontrastına geçirildi; sepet ve ürün detayındaki özel renk geçersiz kılmaları kaldırıldı.
+  - Giriş ve üyelik ekranları için paylaşılan auth formu eklendi: ayrı Türkçe doğrulama durumları, demo sosyal giriş bildirimi, parola göster/gizle, giriş/kayıt ve güvenli `redirect` akışları sağlandı.
+  - Auth layout'u mağazaya dönüş çubuğu ve footer olmadan, özgün AKOR MÜZİK logosu ve silik müzik terimleri watermark'ı ile yeniden düzenlendi; şifre sıfırlama kartı yeni yerleşime uyarlandı.

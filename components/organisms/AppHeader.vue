@@ -171,7 +171,7 @@ function isCategoryActive(slug: string): boolean {
 <template>
   <header class="w-full border-b border-[#E5E5E5] bg-white">
     <!-- Tier 1: Top Utility Bar -->
-    <div class="border-b border-gray-100 bg-white text-[#444444]">
+    <div class="border-b border-[#D5D5D5] bg-[#E5E5E5] text-[#111111]">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-8 flex items-center justify-between text-[11px] font-medium uppercase tracking-wider">
         <div class="flex items-center gap-4">
           <NuxtLink
@@ -179,13 +179,13 @@ function isCategoryActive(slug: string): boolean {
             :key="link.to + link.label"
             :to="link.to"
             :class="[
-              'whitespace-nowrap text-[#444444] transition-colors hover:text-[#111111]',
+              'whitespace-nowrap text-[#111111] transition-colors hover:text-[#D92027]',
               link.label === 'Bakım ve Onarım' ? 'hidden sm:inline' : ''
             ]"
           >
             {{ link.label }}
           </NuxtLink>
-          <NuxtLink to="/contact" class="hidden whitespace-nowrap text-[#444444] transition-colors hover:text-[#111111] sm:inline">
+          <NuxtLink to="/contact" class="hidden whitespace-nowrap text-[#111111] transition-colors hover:text-[#D92027] sm:inline">
             İletişim
           </NuxtLink>
         </div>
@@ -195,7 +195,7 @@ function isCategoryActive(slug: string): boolean {
             :key="link.to + link.label"
             :to="link.to"
             :class="[
-              'whitespace-nowrap text-[#444444] transition-colors hover:text-[#111111]',
+              'whitespace-nowrap text-[#111111] transition-colors hover:text-[#D92027]',
               link.label === 'Kolay İade' ? 'hidden sm:inline' : ''
             ]"
           >

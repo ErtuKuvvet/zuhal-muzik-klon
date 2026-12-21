@@ -285,7 +285,7 @@ useSeoMeta({
 
           <div class="flex flex-wrap items-center gap-2">
             <QuantitySelector v-model="quantity" :min="1" :max="Math.max(1, product.stock)" :disabled="!product.inStock" />
-            <BaseButton variant="primary" size="lg" :disabled="!product.inStock" class="min-w-[220px] flex-1 !bg-[#111111] hover:!bg-[#F2C200] hover:!text-[#111111]" @click="addProductToCart(product)">
+            <BaseButton variant="primary" size="lg" :disabled="!product.inStock" class="min-w-[220px] flex-1" @click="addProductToCart(product)">
               {{ product.inStock ? 'SEPETE EKLE' : 'STOKTA YOK' }}
             </BaseButton>
           </div>

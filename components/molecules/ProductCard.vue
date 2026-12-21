@@ -3,9 +3,7 @@ import { computed, ref } from 'vue'
 import type { Product } from '~/types'
 import BaseBadge from '../atoms/BaseBadge.vue'
 import BaseIcon from '../atoms/BaseIcon.vue'
-import BaseRating from '../atoms/BaseRating.vue'
 import BasePrice from '../atoms/BasePrice.vue'
-import BaseButton from '../atoms/BaseButton.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -48,7 +46,7 @@ function resetImage() {
 
 <template>
   <article
-    class="group relative flex h-full flex-col overflow-hidden rounded border border-[#E5E5E5] bg-white transition-all duration-200 hover:border-[#D5D5D5] hover:shadow-md"
+    class="group relative flex h-full flex-col overflow-hidden border border-gray-100 bg-white transition-colors duration-200 hover:border-[#F2C200]"
   >
     <!-- Top Left Round Badges -->
     <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5 pointer-events-none">
@@ -68,20 +66,20 @@ function resetImage() {
       type="button"
       :aria-label="isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
       :aria-pressed="isFavorite"
-      class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/90 border border-[#E5E5E5] flex items-center justify-center hover:border-[#111111] transition-colors cursor-pointer"
+      class="absolute right-3 top-3 z-10 flex cursor-pointer items-center justify-center p-1 text-[#111111] transition-colors hover:text-[#C8102E]"
       @click.prevent.stop="emit('toggle-favorite', product.id)"
     >
       <BaseIcon
         :name="isFavorite ? 'heart-filled' : 'heart'"
-        :size="16"
-        :class="isFavorite ? 'text-[#D92027]' : 'text-[#111111]'"
+        :size="22"
+        :class="isFavorite ? 'text-[#C8102E]' : 'text-[#111111]'"
       />
     </button>
 
     <!-- Product Image -->
     <NuxtLink
       :to="`/product/${product.slug}`"
-      class="relative block aspect-[4/3] overflow-hidden border-b border-[#F5F5F5] bg-[#F5F5F5] p-4 pt-6"
+      class="relative flex aspect-[4/5] min-h-[260px] w-full items-center justify-center bg-white p-5 sm:min-h-[290px]"
       @mousemove="handleImageMove"
       @mouseleave="resetImage"
     >
@@ -89,70 +87,58 @@ function resetImage() {
         :src="productImages[imageIndex] ?? product.thumbnailUrl"
         :alt="product.name"
         loading="lazy"
-        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+        class="h-full w-full object-contain transition-transform duration-300"
         :style="{ transform: isImageHovered ? `scale(${1.04 + imageIndex * 0.035})` : undefined }"
       />
-      <span v-if="isImageHovered && productImages.length > 1" class="absolute inset-x-4 bottom-1 flex gap-1" aria-hidden="true">
-        <span v-for="(_, index) in productImages" :key="index" class="h-0.5 flex-1 transition-colors" :class="index === imageIndex ? 'bg-[#D92027]' : 'bg-[#D5D5D5]'" />
+      <span v-if="isImageHovered && productImages.length > 1" class="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center justify-center gap-1.5" aria-hidden="true">
+        <span v-for="(_, index) in productImages" :key="index" class="h-[2px] w-6 transition-colors" :class="index === imageIndex ? 'bg-[#111111]' : 'bg-[#D1D5DB]'" />
       </span>
       <span
         v-if="!product.inStock"
-        class="absolute inset-x-3 bottom-3 bg-[#111111]/85 text-white text-[11px] font-semibold uppercase tracking-wide text-center py-1 rounded"
+        class="absolute inset-x-3 bottom-3 rounded bg-[#111111]/85 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-white"
       >
         Tükendi
       </span>
     </NuxtLink>
 
     <!-- Card Body -->
-    <div class="flex flex-col flex-1 px-3.5 pb-3.5 pt-2 border-t border-[#F5F5F5]">
+    <div class="flex flex-1 flex-col items-center px-3 pt-4 text-center">
       <NuxtLink
         :to="`/brand/${product.brandSlug}`"
-        class="text-[11px] font-extrabold uppercase tracking-wider text-[#D92027] hover:underline truncate"
+        class="truncate text-sm font-extrabold uppercase tracking-wide text-[#111111] hover:underline"
       >
         {{ product.brandName }}
       </NuxtLink>
 
       <NuxtLink
         :to="`/product/${product.slug}`"
-        class="mt-1 text-[13px] font-medium text-[#111111] leading-snug line-clamp-2 min-h-[2.35rem] hover:underline"
+        class="mt-2 min-h-[2.5rem] px-3 text-xs leading-snug text-[#333333] line-clamp-2 sm:text-[13px] hover:underline"
       >
         {{ product.name }}
       </NuxtLink>
 
-      <div class="mt-2">
-        <BaseRating :value="product.rating" :review-count="product.reviewCount" size="sm" />
-      </div>
-
-      <div class="mt-2.5 flex flex-wrap items-baseline gap-2">
-        <BasePrice :amount="product.price" :variant="hasDiscount ? 'sale' : 'default'" class="!text-[15px]" />
+      <div class="mt-auto flex min-h-[3.25rem] flex-wrap items-baseline justify-center gap-2 px-2 pt-3 text-center">
+        <BasePrice
+          :amount="product.price"
+          :variant="hasDiscount ? 'sale' : 'default'"
+          :class="hasDiscount ? '!text-base !font-bold !text-[#C8102E]' : '!text-base !font-extrabold !text-[#111111]'"
+        />
         <BasePrice
           v-if="hasDiscount && product.originalPrice !== null"
           :amount="product.originalPrice"
           variant="strikethrough"
+          class="!text-sm !text-[#737373]"
         />
       </div>
 
-      <!-- Actions -->
-      <div class="mt-auto pt-3 flex items-center gap-1.5">
-        <BaseButton
-          variant="outline"
-          size="sm"
-          full-width
-          :disabled="!product.inStock"
-          class="!font-medium tracking-normal hover:!border-[#F2C200] hover:!bg-[#F2C200] hover:!text-[#111111]"
-          @click="emit('add-to-cart', product)"
-        >
-          <BaseIcon name="cart" :size="14" />
-          <span>{{ product.inStock ? 'Sepete Ekle' : 'Stokta Yok' }}</span>
-        </BaseButton>
+      <div class="w-full px-5 pb-5 pt-2">
         <button
           type="button"
-          class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded border border-[#E5E5E5] bg-white text-[#111111] hover:border-[#111111] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
-          aria-label="Hızlı önizleme"
-          title="Hızlı Önizleme"
-          @click="emit('quick-view', product)"
+          :disabled="!product.inStock"
+          class="w-full rounded-none bg-[#F2C200] py-3.5 text-sm font-bold tracking-wide text-[#111111] transition-colors hover:bg-[#E0B300] disabled:cursor-not-allowed disabled:opacity-60 md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:focus-within:pointer-events-auto md:focus-within:opacity-100"
+          @click="emit('add-to-cart', product)"
         >
-          <BaseIcon name="eye" :size="15" />
+          {{ product.inStock ? 'SEPETE EKLE' : 'STOKTA YOK' }}
         </button>
       </div>
     </div>

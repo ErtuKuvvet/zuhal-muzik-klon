@@ -24,7 +24,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <section class="rounded border border-[#E5E5E5] bg-white p-6 sm:p-8">
+  <section class="w-full rounded border border-[#E5E5E5] bg-white p-6 shadow-sm sm:p-8">
     <template v-if="isSent">
       <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
         <BaseIcon name="mail" :size="24" />

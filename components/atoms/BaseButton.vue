@@ -34,14 +34,14 @@ const variantClasses = computed(() => {
     case 'accent':
       return 'bg-[#FFD400] text-[#111111] hover:bg-[#e6bf00] border border-[#FFD400]'
     case 'outline':
-      return 'bg-white text-[#111111] border border-[#111111] hover:bg-[#111111] hover:text-white'
+      return 'bg-white text-[#111111] border border-[#111111] hover:bg-[#F5F5F5] hover:text-[#111111]'
     case 'danger':
       return 'bg-[#D92027] text-white border border-[#D92027] hover:bg-[#b81b21]'
     case 'ghost':
       return 'bg-transparent text-[#111111] border border-transparent hover:bg-[#F5F5F5]'
     case 'primary':
     default:
-      return 'bg-[#111111] text-white border border-[#111111] hover:bg-[#2a2a2a]'
+      return 'bg-[#111111] text-white border border-[#111111] hover:bg-white hover:text-[#111111] hover:border-[#111111]'
   }
 })
 

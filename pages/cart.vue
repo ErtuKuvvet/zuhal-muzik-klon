@@ -78,8 +78,8 @@ async function clearCart() {
       <NuxtLink to="/search" class="inline-flex text-sm font-bold underline">Alışverişe Devam Et</NuxtLink>
     </div>
 
-    <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <section class="lg:col-span-8 space-y-3" aria-label="Sepetteki ürünler">
+    <div v-else class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <section class="space-y-3 lg:col-span-8" aria-label="Sepetteki ürünler">
         <div class="flex justify-end">
           <button
             type="button"
@@ -112,7 +112,7 @@ async function clearCart() {
         </div>
       </section>
 
-      <aside class="lg:col-span-4 lg:sticky lg:top-16">
+      <aside class="lg:sticky lg:top-16 lg:col-span-4">
         <CheckoutSummary
           :items="items"
           :subtotal="subtotal"
@@ -122,7 +122,7 @@ async function clearCart() {
           :show-items="false"
         >
           <div class="grid gap-2">
-            <BaseButton variant="primary" size="md" full-width class="!bg-[#111111] hover:!bg-[#F2C200] hover:!text-[#111111]" @click="navigateTo('/checkout')">
+            <BaseButton variant="primary" size="md" full-width @click="navigateTo('/checkout')">
               Siparişi Tamamla
             </BaseButton>
             <BaseButton variant="outline" size="md" full-width @click="navigateTo('/')">
